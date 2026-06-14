@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AquaZen Pool & Swim Club – Bangalore's Best Swimming Pool</title>
+<meta name="description" content="AquaZen Pool & Swim Club – Bangalore's premier swimming destination. Book slots, join memberships, kids coaching, aqua aerobics. Open 365 days in Koramangala.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --navy:#0F2D4A;--sky-light:#E0F2FE;--teal:#0D9488;
+  --blue-acc:#38BDF8;--gold:#D97706;--white:#fff;
+  --gray:#6B7280;--light:#F8FAFC;--text:#1E293B;
+  --danger:#DC2626;--success:#16A34A
+}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;color:var(--text);background:#fff;line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+img{max-width:100%;display:block}
+
+/* ===NAV=== */
+nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(15,45,74,0.97);backdrop-filter:blur(12px);padding:0 2rem;height:68px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,0.06)}
+.logo{font-family:'DM Serif Display',serif;color:#fff;font-size:1.5rem;letter-spacing:-0.5px;flex-shrink:0}
+.logo span{color:var(--blue-acc)}
+.nav-links{display:flex;gap:0;list-style:none;align-items:center}
+.nav-links a{color:rgba(255,255,255,0.75);font-size:0.85rem;font-weight:500;padding:0.5rem 0.9rem;border-radius:8px;transition:all 0.2s}
+.nav-links a:hover,.nav-links a.active{color:#fff;background:rgba(255,255,255,0.08)}
+.nav-cta{background:var(--blue-acc)!important;color:var(--navy)!important;padding:0.5rem 1.25rem!important;border-radius:25px!important;font-weight:700!important;margin-left:0.5rem}
+.nav-cta:hover{background:#0EA5E9!important}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{display:block;width:22px;height:2px;background:#fff;border-radius:2px;transition:all 0.3s}
+.mobile-menu{display:none;position:fixed;top:68px;left:0;right:0;background:rgba(15,45,74,0.98);backdrop-filter:blur(12px);padding:1.5rem 2rem;z-index:199;flex-direction:column;gap:0.25rem}
+.mobile-menu.open{display:flex}
+.mobile-menu a{color:rgba(255,255,255,0.8);font-size:0.95rem;padding:0.7rem 0;border-bottom:1px solid rgba(255,255,255,0.08);display:block}
+
+/* ===HERO=== */
+.hero{min-height:100vh;background:linear-gradient(160deg,#0F2D4A 0%,#0C4A6E 55%,#075985 100%);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:68px}
+.hero-bg-circle{position:absolute;width:600px;height:600px;border-radius:50%;background:rgba(56,189,248,0.04);border:1px solid rgba(56,189,248,0.08);top:-100px;right:-100px;pointer-events:none}
+.hero-bg-circle2{position:absolute;width:400px;height:400px;border-radius:50%;background:rgba(56,189,248,0.03);border:1px solid rgba(56,189,248,0.06);bottom:50px;left:-80px;pointer-events:none}
+.hero-content{max-width:1200px;margin:0 auto;padding:4rem 2rem;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+.hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.25);color:var(--blue-acc);padding:0.35rem 1rem;border-radius:25px;font-size:0.78rem;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem}
+.hero h1{font-family:'DM Serif Display',serif;font-size:3.8rem;line-height:1.1;color:#fff;margin-bottom:1.5rem}
+.hero h1 em{color:var(--blue-acc);font-style:italic}
+.hero-sub{color:rgba(255,255,255,0.65);font-size:1.05rem;margin-bottom:2rem;max-width:480px;line-height:1.8}
+.hero-trust{display:flex;align-items:center;gap:1rem;margin-bottom:2.5rem}
+.stars{color:#FBBF24;font-size:1rem;letter-spacing:2px}
+.hero-trust span{font-size:0.8rem;color:rgba(255,255,255,0.55)}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+.btn-primary{background:var(--blue-acc);color:var(--navy);padding:0.85rem 2rem;border-radius:50px;font-weight:700;font-size:0.9rem;cursor:pointer;border:none;transition:all 0.2s;display:inline-flex;align-items:center;gap:0.5rem}
+.btn-primary:hover{background:#0EA5E9;transform:translateY(-2px)}
+.btn-outline{background:transparent;border:1.5px solid rgba(255,255,255,0.3);color:#fff;padding:0.85rem 2rem;border-radius:50px;font-weight:500;font-size:0.9rem;cursor:pointer;transition:all 0.2s;border-radius:50px}
+.btn-outline:hover{border-color:var(--blue-acc);color:var(--blue-acc)}
+.hero-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:3rem;border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden}
+.stat{padding:1.25rem;text-align:center;border-right:1px solid rgba(255,255,255,0.1)}
+.stat:last-child{border-right:none}
+.stat-num{font-family:'DM Serif Display',serif;font-size:2rem;color:var(--blue-acc)}
+.stat-label{color:rgba(255,255,255,0.5);font-size:0.75rem;margin-top:0.2rem}
+.hero-card{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);border-radius:24px;padding:1.75rem;backdrop-filter:blur(10px)}
+.hero-img{width:100%;height:260px;background:linear-gradient(135deg,#0369A1,#0EA5E9,#38BDF8);border-radius:16px;display:flex;align-items:center;justify-content:center;font-size:5rem;margin-bottom:1.25rem;position:relative;overflow:hidden}
+.wave-anim{position:absolute;bottom:0;left:0;right:0}
+.hero-tags{display:flex;gap:0.5rem;flex-wrap:wrap}
+.hero-tag{background:rgba(56,189,248,0.15);color:var(--blue-acc);padding:0.3rem 0.8rem;border-radius:20px;font-size:0.78rem;font-weight:500}
+.live-badge{display:flex;align-items:center;gap:0.5rem;margin-bottom:1rem;font-size:0.8rem;color:rgba(255,255,255,0.7)}
+.live-dot{width:8px;height:8px;border-radius:50%;background:#22C55E;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.6;transform:scale(1.3)}}
+
+/* ===SECTIONS=== */
+section{padding:5rem 2rem}
+.section-inner{max-width:1200px;margin:0 auto}
+.section-label{font-size:0.72rem;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);margin-bottom:0.6rem}
+.section-title{font-family:'DM Serif Display',serif;font-size:2.6rem;line-height:1.2;color:var(--navy);margin-bottom:0.75rem}
+.section-sub{color:var(--gray);font-size:1rem;max-width:560px;line-height:1.7}
+
+/* ===ANNOUNCEMENT BAR=== */
+.announce{background:linear-gradient(90deg,var(--teal),#0369A1);color:#fff;text-align:center;padding:0.6rem 1rem;font-size:0.82rem;font-weight:500;position:relative;top:68px;z-index:100}
+.announce span{background:rgba(255,255,255,0.2);padding:0.15rem 0.6rem;border-radius:10px;margin-right:0.5rem;font-weight:700;font-size:0.75rem}
+
+/* ===GALLERY=== */
+#gallery{background:var(--navy);padding:3.5rem 2rem}
+.gallery-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:1.5rem}
+.gallery-header h2{font-family:'DM Serif Display',serif;font-size:2rem;color:#fff}
+.gallery-header a{color:var(--blue-acc);font-size:0.875rem;font-weight:600}
+.gallery-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:200px 200px;gap:0.75rem}
+.gallery-item{border-radius:12px;overflow:hidden;position:relative;cursor:pointer}
+.gallery-item.tall{grid-row:span 2}
+.gallery-item.wide{grid-column:span 2}
+.gallery-item .g-bg{width:100%;height:100%;display:flex;align-items:center;justify-content:center;font-size:3rem;transition:transform 0.3s}
+.gallery-item:hover .g-bg{transform:scale(1.05)}
+.gallery-item .g-overlay{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,0.5),transparent);display:flex;align-items:flex-end;padding:1rem;opacity:0;transition:opacity 0.3s}
+.gallery-item:hover .g-overlay{opacity:1}
+.gallery-item .g-overlay span{color:#fff;font-size:0.8rem;font-weight:600}
+
+/* ===BOOKING=== */
+#booking{background:var(--sky-light)}
+.booking-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;margin-top:3rem;align-items:start}
+.booking-form{background:#fff;border-radius:20px;padding:2rem;box-shadow:0 4px 40px rgba(0,0,0,0.08)}
+.form-tabs{display:flex;gap:0;background:#F1F5F9;border-radius:10px;padding:4px;margin-bottom:1.5rem}
+.ftab{flex:1;padding:0.55rem;text-align:center;font-size:0.82rem;font-weight:600;border-radius:8px;cursor:pointer;color:var(--gray);transition:all 0.2s}
+.ftab.active{background:#fff;color:var(--navy);box-shadow:0 1px 4px rgba(0,0,0,0.1)}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem}
+.form-group{display:flex;flex-direction:column;gap:0.4rem;margin-bottom:1rem}
+label{font-size:0.82rem;font-weight:600;color:var(--navy)}
+input,select,textarea{padding:0.7rem 1rem;border:1.5px solid #E2E8F0;border-radius:10px;font-size:0.875rem;font-family:'Inter',sans-serif;transition:border 0.2s;outline:none;background:#fff;color:var(--text)}
+input:focus,select:focus,textarea:focus{border-color:var(--blue-acc);box-shadow:0 0 0 3px rgba(56,189,248,0.12)}
+.price-preview{background:#F0F9FF;border:1px solid #BAE6FD;border-radius:12px;padding:1rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center}
+.price-preview span{font-size:0.85rem;color:#0369A1;font-weight:500}
+.price-preview strong{font-family:'DM Serif Display',serif;font-size:1.5rem;color:var(--navy)}
+.submit-btn{width:100%;background:var(--navy);color:#fff;padding:0.9rem;border:none;border-radius:12px;font-size:0.9rem;font-weight:700;cursor:pointer;transition:background 0.2s;letter-spacing:0.5px}
+.submit-btn:hover{background:#0F4070}
+.booking-info{display:flex;flex-direction:column;gap:1rem}
+.info-card{background:#fff;border-radius:14px;padding:1.25rem;display:flex;gap:1rem;align-items:flex-start;border:1px solid #E2E8F0;transition:border-color 0.2s}
+.info-card:hover{border-color:#BAE6FD}
+.info-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+.info-card h4{font-weight:600;color:var(--navy);margin-bottom:0.25rem;font-size:0.9rem}
+.info-card p{color:var(--gray);font-size:0.82rem;line-height:1.6}
+.whatsapp-btn{display:flex;align-items:center;gap:0.75rem;background:#25D366;color:#fff;padding:0.9rem 1.25rem;border-radius:12px;font-weight:700;font-size:0.875rem;cursor:pointer;transition:background 0.2s}
+.whatsapp-btn:hover{background:#1ebe5d}
+
+/* ===SUBSCRIPTIONS=== */
+#subscriptions{background:#fff}
+.toggle-wrap{display:flex;align-items:center;justify-content:center;gap:1rem;margin:2rem 0}
+.toggle-label{font-size:0.9rem;font-weight:500;color:var(--gray)}
+.toggle{position:relative;width:52px;height:28px;background:#CBD5E1;border-radius:14px;cursor:pointer;transition:background 0.3s}
+.toggle.on{background:var(--teal)}
+.toggle-knob{position:absolute;width:22px;height:22px;background:#fff;border-radius:50%;top:3px;left:3px;transition:left 0.3s;box-shadow:0 1px 3px rgba(0,0,0,0.2)}
+.toggle.on .toggle-knob{left:27px}
+.save-badge{background:#DCFCE7;color:#166534;padding:0.25rem 0.6rem;border-radius:20px;font-size:0.75rem;font-weight:700}
+.plans-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.plan-card{border:1.5px solid #E2E8F0;border-radius:20px;padding:2rem;position:relative;transition:all 0.25s}
+.plan-card:hover{transform:translateY(-5px);box-shadow:0 16px 50px rgba(0,0,0,0.1)}
+.plan-card.featured{border-color:var(--blue-acc);border-width:2px;background:var(--navy)}
+.plan-card.featured *{color:#fff}
+.plan-popular{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:var(--blue-acc);color:var(--navy)!important;padding:0.3rem 1rem;border-radius:20px;font-size:0.72rem;font-weight:800;white-space:nowrap;letter-spacing:0.5px}
+.plan-name{font-weight:800;font-size:0.8rem;color:var(--navy);margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:1.5px}
+.plan-price{font-family:'DM Serif Display',serif;font-size:2.8rem;color:var(--navy);line-height:1;margin:0.25rem 0}
+.plan-period{font-size:0.875rem;font-family:'Inter',sans-serif;font-weight:400;color:var(--gray);margin-left:4px}
+.plan-desc{color:var(--gray);font-size:0.82rem;margin:0.75rem 0 1.25rem;line-height:1.6}
+.plan-divider{height:1px;background:#E2E8F0;margin:1rem 0}
+.plan-card.featured .plan-divider{background:rgba(255,255,255,0.15)}
+.plan-features{list-style:none;display:flex;flex-direction:column;gap:0.6rem;margin-bottom:1.5rem}
+.plan-features li{display:flex;gap:0.6rem;font-size:0.83rem;color:var(--text);align-items:flex-start}
+.plan-features li::before{content:'✓';color:#0D9488;font-weight:800;flex-shrink:0;margin-top:2px}
+.plan-card.featured .plan-features li::before{color:#7DD3FC}
+.plan-btn{width:100%;padding:0.8rem;border-radius:12px;font-weight:700;font-size:0.85rem;cursor:pointer;transition:all 0.2s;border:1.5px solid var(--navy);background:transparent;color:var(--navy);letter-spacing:0.3px}
+.plan-card.featured .plan-btn{background:var(--blue-acc);color:var(--navy);border-color:var(--blue-acc)}
+.plan-btn:hover{background:var(--navy);color:#fff}
+.plan-card.featured .plan-btn:hover{background:#0EA5E9;border-color:#0EA5E9}
+
+/* ===TESTIMONIALS=== */
+#testimonials{background:#F8FAFC}
+.testimonial-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.tcard{background:#fff;border-radius:18px;padding:1.5rem;border:1px solid #E2E8F0;position:relative;transition:all 0.25s}
+.tcard:hover{box-shadow:0 8px 30px rgba(0,0,0,0.08);border-color:#BAE6FD}
+.tcard .quote{font-size:2rem;color:#E0F2FE;font-family:'DM Serif Display',serif;line-height:1;margin-bottom:0.5rem}
+.tcard p{font-size:0.875rem;color:#475569;line-height:1.7;margin-bottom:1.25rem;font-style:italic}
+.tcard-author{display:flex;align-items:center;gap:0.75rem}
+.avatar{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:0.9rem;flex-shrink:0}
+.tcard-author h5{font-weight:600;font-size:0.875rem;color:var(--navy)}
+.tcard-author span{font-size:0.75rem;color:var(--gray)}
+.tstars{color:#FBBF24;font-size:0.8rem;margin-bottom:0.5rem;letter-spacing:1px}
+.google-tag{display:inline-flex;align-items:center;gap:0.3rem;background:#F1F5F9;padding:0.2rem 0.6rem;border-radius:20px;font-size:0.7rem;color:var(--gray);font-weight:500;position:absolute;top:1rem;right:1rem}
+.rating-summary{display:flex;align-items:center;gap:2rem;background:var(--navy);border-radius:16px;padding:1.5rem 2rem;margin-top:2rem}
+.big-rating{font-family:'DM Serif Display',serif;font-size:3.5rem;color:var(--blue-acc);line-height:1}
+.rating-detail{flex:1}
+.rating-bar-row{display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem}
+.rating-bar-row span{font-size:0.75rem;color:rgba(255,255,255,0.6);min-width:14px}
+.rating-bar{flex:1;height:6px;background:rgba(255,255,255,0.1);border-radius:3px;overflow:hidden}
+.rating-fill{height:100%;background:var(--blue-acc);border-radius:3px}
+.rating-count{font-size:0.75rem;color:rgba(255,255,255,0.5);min-width:24px;text-align:right}
+.rating-label{font-size:0.8rem;color:rgba(255,255,255,0.55);margin-top:0.25rem}
+
+/* ===COACHES=== */
+#coaches{background:#fff}
+.coaches-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
+.coach-card{border-radius:18px;overflow:hidden;border:1px solid #E2E8F0;transition:all 0.25s;cursor:pointer}
+.coach-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.1)}
+.coach-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:4rem}
+.coach-info{padding:1.25rem}
+.coach-info h4{font-weight:700;color:var(--navy);margin-bottom:0.2rem;font-size:0.95rem}
+.coach-role{font-size:0.78rem;color:var(--teal);font-weight:600;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.5px}
+.coach-desc{font-size:0.8rem;color:var(--gray);line-height:1.6}
+.coach-badge{display:inline-block;background:#F0FDF4;color:#166534;padding:0.2rem 0.6rem;border-radius:8px;font-size:0.7rem;font-weight:600;margin-top:0.5rem}
+
+/* ===SCHEDULE=== */
+#schedule{background:var(--sky-light)}
+.schedule-wrap{overflow-x:auto;margin-top:2.5rem;border-radius:16px;border:1px solid #BAE6FD;background:#fff}
+.schedule-table{width:100%;border-collapse:collapse;min-width:700px}
+.schedule-table th{background:var(--navy);color:rgba(255,255,255,0.8);font-size:0.78rem;font-weight:600;padding:0.9rem 1rem;text-align:center;letter-spacing:0.5px}
+.schedule-table th:first-child{text-align:left;border-radius:0}
+.schedule-table td{padding:0.75rem 1rem;border-bottom:1px solid #E2E8F0;font-size:0.82rem;color:var(--text);text-align:center}
+.schedule-table tr:last-child td{border-bottom:none}
+.schedule-table td:first-child{font-weight:600;color:var(--navy);text-align:left;border-right:1px solid #E2E8F0}
+.slot-pill{display:inline-block;padding:0.25rem 0.65rem;border-radius:20px;font-size:0.75rem;font-weight:600;white-space:nowrap}
+.slot-open{background:#DCFCE7;color:#166534}
+.slot-coach{background:#DBEAFE;color:#1E40AF}
+.slot-kids{background:#FEF3C7;color:#92400E}
+.slot-aqua{background:#F3E8FF;color:#6B21A8}
+.slot-full{background:#FEE2E2;color:#991B1B}
+.slot-empty{color:#CBD5E1;font-size:0.75rem}
+
+/* ===OFFERS=== */
+#offers{background:#fff}
+.offers-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.25rem;margin-top:2.5rem}
+.offer-card{border-radius:20px;overflow:hidden;position:relative;transition:transform 0.2s}
+.offer-card:hover{transform:translateY(-3px)}
+.offer-inner{padding:2rem;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}
+.offer-card.gold{background:linear-gradient(135deg,#FEF3C7,#FDE68A)}
+.offer-card.blue{background:linear-gradient(135deg,#DBEAFE,#BFDBFE)}
+.offer-card.teal{background:linear-gradient(135deg,#CCFBF1,#99F6E4)}
+.offer-card.coral{background:linear-gradient(135deg,#FFE4E6,#FECDD3)}
+.offer-tag{display:inline-block;background:rgba(0,0,0,0.1);padding:0.3rem 0.8rem;border-radius:20px;font-size:0.7rem;font-weight:800;text-transform:uppercase;letter-spacing:1.5px;margin-bottom:0.75rem}
+.offer-card.gold .offer-tag{color:#92400E}
+.offer-card.blue .offer-tag{color:#1E40AF}
+.offer-card.teal .offer-tag{color:#134E4A}
+.offer-card.coral .offer-tag{color:#9F1239}
+.offer-title{font-family:'DM Serif Display',serif;font-size:1.7rem;line-height:1.2;color:#1E293B;margin-bottom:0.4rem}
+.offer-desc{font-size:0.82rem;color:#475569;margin-bottom:1.25rem;line-height:1.6}
+.offer-cta{display:inline-flex;align-items:center;gap:0.4rem;background:rgba(0,0,0,0.12);color:#1E293B;padding:0.5rem 1.1rem;border-radius:25px;font-size:0.82rem;font-weight:700;cursor:pointer;transition:background 0.2s}
+.offer-cta:hover{background:rgba(0,0,0,0.22)}
+.offer-expire{position:absolute;top:1.25rem;right:1.25rem;background:#DC2626;color:#fff;padding:0.3rem 0.65rem;border-radius:12px;font-size:0.7rem;font-weight:700}
+.countdown{font-size:1.1rem;font-weight:700;color:#DC2626;font-family:'DM Serif Display',serif}
+
+/* ===SAFETY=== */
+#safety{background:#F8FAFC}
+.safety-grid{display:grid;grid-template-columns:1fr 1fr;gap:3.5rem;margin-top:2.5rem;align-items:start}
+.safety-rules{display:flex;flex-direction:column;gap:0.75rem}
+.rule-card{display:flex;gap:1rem;padding:1rem 1.25rem;border:1px solid #E2E8F0;border-radius:14px;align-items:flex-start;background:#fff;transition:all 0.2s;cursor:default}
+.rule-card:hover{border-color:#BAE6FD;background:#F0F9FF}
+.rule-icon{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1rem;flex-shrink:0}
+.rule-content h4{font-weight:600;color:var(--navy);margin-bottom:0.2rem;font-size:0.875rem}
+.rule-content p{color:var(--gray);font-size:0.8rem;line-height:1.5}
+.safety-alert{background:#FEF2F2;border:1.5px solid #FECACA;border-radius:16px;padding:1.5rem;margin-bottom:1.25rem}
+.safety-alert h4{color:#991B1B;font-weight:700;margin-bottom:0.5rem;font-size:0.95rem}
+.safety-alert p{color:#7F1D1D;font-size:0.82rem;line-height:1.7}
+.safety-contacts{display:grid;grid-template-columns:1fr 1fr;gap:0.75rem;margin-bottom:1.25rem}
+.contact-pill{background:var(--navy);color:#fff;padding:1rem;border-radius:14px;text-align:center}
+.contact-pill .phone{font-family:'DM Serif Display',serif;font-size:1.2rem;color:var(--blue-acc)}
+.contact-pill .role{font-size:0.7rem;color:rgba(255,255,255,0.55);margin-top:0.2rem}
+.water-status{background:#F0FDF4;border:1px solid #BBF7D0;border-radius:14px;padding:1.25rem}
+.water-status-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:0.4rem}
+.water-status-row:last-child{margin-bottom:0}
+.ws-label{font-size:0.8rem;color:#475569}
+.ws-value{font-size:0.8rem;font-weight:600;color:#166534}
+.ws-bar{width:100%;height:6px;background:#DCFCE7;border-radius:3px;margin-top:0.3rem;margin-bottom:0.6rem;overflow:hidden}
+.ws-fill{height:100%;background:#16A34A;border-radius:3px}
+
+/* ===FAQ=== */
+#faq{background:#fff}
+.faq-list{max-width:780px;margin:2.5rem auto 0;display:flex;flex-direction:column;gap:0.75rem}
+.faq-item{border:1px solid #E2E8F0;border-radius:14px;overflow:hidden;transition:border-color 0.2s}
+.faq-item.open{border-color:#BAE6FD}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:1.1rem 1.25rem;cursor:pointer;font-weight:600;font-size:0.9rem;color:var(--navy);background:#fff;transition:background 0.2s;gap:1rem}
+.faq-q:hover{background:#F8FAFC}
+.faq-item.open .faq-q{background:#F0F9FF;color:#0369A1}
+.faq-icon{width:24px;height:24px;border-radius:50%;background:#F1F5F9;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:0.9rem;transition:all 0.3s;font-weight:700}
+.faq-item.open .faq-icon{background:#0369A1;color:#fff;transform:rotate(45deg)}
+.faq-a{display:none;padding:0 1.25rem 1.1rem;font-size:0.875rem;color:var(--gray);line-height:1.75}
+.faq-item.open .faq-a{display:block}
+
+/* ===BLOG=== */
+#blog{background:#F8FAFC}
+.blog-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;margin-top:2.5rem}
+.blog-card{background:#fff;border-radius:18px;overflow:hidden;border:1px solid #E2E8F0;transition:all 0.25s;cursor:pointer}
+.blog-card:hover{transform:translateY(-4px);box-shadow:0 10px 30px rgba(0,0,0,0.08)}
+.blog-img{height:160px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+.blog-body{padding:1.25rem}
+.blog-cat{font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:var(--teal);margin-bottom:0.5rem}
+.blog-body h4{font-weight:700;color:var(--navy);font-size:0.95rem;line-height:1.4;margin-bottom:0.5rem}
+.blog-body p{font-size:0.8rem;color:var(--gray);line-height:1.6;margin-bottom:0.75rem}
+.blog-meta{font-size:0.75rem;color:#94A3B8;display:flex;gap:0.75rem}
+
+/* ===CONTACT=== */
+#contact{background:var(--navy)}
+.contact-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;padding:5rem 2rem}
+.contact-info h2{font-family:'DM Serif Display',serif;font-size:2.6rem;color:#fff;margin-bottom:1rem}
+.contact-info p{color:rgba(255,255,255,0.6);line-height:1.8;margin-bottom:2rem;font-size:0.95rem}
+.contact-item{display:flex;gap:1rem;align-items:flex-start;margin-bottom:1.25rem}
+.c-icon{width:42px;height:42px;background:rgba(255,255,255,0.08);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.c-label{font-size:0.75rem;color:rgba(255,255,255,0.45);text-transform:uppercase;letter-spacing:1px;margin-bottom:0.25rem}
+.c-value{color:#fff;font-weight:500;font-size:0.9rem}
+.map-placeholder{margin-top:1.5rem;border-radius:14px;overflow:hidden;height:180px;background:rgba(255,255,255,0.06);display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,0.1);font-size:0.875rem;color:rgba(255,255,255,0.4);flex-direction:column;gap:0.5rem;cursor:pointer}
+.contact-form-wrap{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:20px;padding:2rem}
+.contact-form-wrap label{color:rgba(255,255,255,0.7)}
+.contact-form-wrap input,.contact-form-wrap select,.contact-form-wrap textarea{background:rgba(255,255,255,0.08);border-color:rgba(255,255,255,0.15);color:#fff}
+.contact-form-wrap input::placeholder,.contact-form-wrap textarea::placeholder{color:rgba(255,255,255,0.3)}
+.contact-form-wrap input:focus,.contact-form-wrap select:focus,.contact-form-wrap textarea:focus{border-color:var(--blue-acc);background:rgba(255,255,255,0.1)}
+.contact-form-wrap select option{background:var(--navy)}
+
+/* ===FOOTER=== */
+footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
+.footer-inner{max-width:1200px;margin:0 auto}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.2fr;gap:3rem;margin-bottom:3rem}
+.footer-logo{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--blue-acc);margin-bottom:0.75rem}
+.footer-desc{color:rgba(255,255,255,0.5);font-size:0.82rem;line-height:1.8;margin-bottom:1.25rem}
+.footer-social{display:flex;gap:0.6rem}
+.social-btn{width:36px;height:36px;background:rgba(255,255,255,0.08);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:0.9rem;transition:background 0.2s;border:1px solid rgba(255,255,255,0.1)}
+.social-btn:hover{background:rgba(56,189,248,0.2);border-color:rgba(56,189,248,0.3)}
+.footer-heading{font-weight:700;font-size:0.72rem;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,0.35);margin-bottom:1rem}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+.footer-links a{color:rgba(255,255,255,0.6);font-size:0.82rem;transition:color 0.2s}
+.footer-links a:hover{color:var(--blue-acc)}
+.footer-cert{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:12px;padding:1rem;margin-top:0.5rem}
+.footer-cert p{font-size:0.75rem;color:rgba(255,255,255,0.5);line-height:1.6}
+.footer-cert strong{color:rgba(255,255,255,0.75)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,0.07);padding-top:1.75rem;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.75rem;color:rgba(255,255,255,0.35);font-size:0.78rem}
+
+/* ===LIVE CHAT BUBBLE=== */
+.chat-bubble{position:fixed;bottom:2rem;right:2rem;z-index:300;display:flex;flex-direction:column;align-items:flex-end;gap:0.75rem}
+.chat-popup{background:#fff;border-radius:18px;box-shadow:0 10px 40px rgba(0,0,0,0.15);padding:1.25rem;width:260px;display:none;border:1px solid #E2E8F0}
+.chat-popup.show{display:block}
+.chat-popup h5{font-weight:700;color:var(--navy);margin-bottom:0.25rem;font-size:0.9rem}
+.chat-popup p{font-size:0.8rem;color:var(--gray);margin-bottom:1rem;line-height:1.5}
+.chat-popup-btns{display:flex;flex-direction:column;gap:0.5rem}
+.chat-btn-wa{background:#25D366;color:#fff;padding:0.6rem 1rem;border-radius:10px;font-size:0.82rem;font-weight:700;cursor:pointer;text-align:center;transition:background 0.2s}
+.chat-btn-wa:hover{background:#1ebe5d}
+.chat-btn-call{background:#F1F5F9;color:var(--navy);padding:0.6rem 1rem;border-radius:10px;font-size:0.82rem;font-weight:600;cursor:pointer;text-align:center;transition:background 0.2s}
+.chat-btn-call:hover{background:#E2E8F0}
+.chat-fab{width:56px;height:56px;background:var(--navy);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 20px rgba(15,45,74,0.4);transition:transform 0.2s;border:3px solid var(--blue-acc)}
+.chat-fab:hover{transform:scale(1.08)}
+.chat-notif{position:absolute;top:-4px;right:-4px;width:18px;height:18px;background:#EF4444;border-radius:50%;border:2px solid #fff;display:flex;align-items:center;justify-content:center;font-size:0.65rem;font-weight:700;color:#fff}
+
+/* ===MODAL=== */
+.modal-overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:999;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-overlay.active{display:flex}
+.modal{background:#fff;border-radius:20px;padding:2.5rem;max-width:400px;width:90%;text-align:center;animation:modalIn 0.3s ease}
+@keyframes modalIn{from{transform:scale(0.9);opacity:0}to{transform:scale(1);opacity:1}}
+.modal h3{font-family:'DM Serif Display',serif;font-size:1.8rem;color:var(--navy);margin-bottom:0.75rem}
+.modal p{color:var(--gray);margin-bottom:1.5rem;line-height:1.7;font-size:0.9rem}
+.modal-close{background:var(--navy);color:#fff;border:none;padding:0.75rem 2rem;border-radius:12px;font-weight:700;cursor:pointer;font-size:0.9rem;transition:background 0.2s}
+.modal-close:hover{background:#0F4070}
+
+/* ===RESPONSIVE=== */
+@media(max-width:900px){
+  .hero-content,.booking-grid,.safety-grid,.contact-inner,.footer-grid{grid-template-columns:1fr}
+  .plans-grid,.offers-grid{grid-template-columns:1fr}
+  .testimonial-grid,.coaches-grid,.blog-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:repeat(2,1fr);grid-template-rows:auto}
+  .gallery-item.tall,.gallery-item.wide{grid-row:auto;grid-column:auto}
+  .hero h1{font-size:2.4rem}
+  nav{padding:0 1rem}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  .contact-inner{padding:3rem 2rem}
+}
+@media(max-width:600px){
+  .testimonial-grid,.coaches-grid,.blog-grid,.safety-contacts{grid-template-columns:1fr}
+  .hero-stats{grid-template-columns:repeat(3,1fr)}
+  section{padding:3.5rem 1.25rem}
+  .hero-content{padding:2.5rem 1.25rem}
+}
+</style>
+</head>
+<body>
+
+<!-- ANNOUNCEMENT BAR -->
+<div class="announce"><span>🎉 OFFER</span> Summer Special: First month FREE on annual plans — <strong>Ends June 30</strong></div>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Aqua<span>Zen</span></div>
+  <ul class="nav-links">
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#booking">Book</a></li>
+    <li><a href="#subscriptions">Plans</a></li>
+    <li><a href="#coaches">Coaches</a></li>
+    <li><a href="#offers">Offers</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#booking" class="nav-cta">Book Now →</a></li>
+  </ul>
+  <div class="hamburger" onclick="toggleMenu()" id="ham">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#booking" onclick="toggleMenu()">Book a Session</a>
+  <a href="#subscriptions" onclick="toggleMenu()">Membership Plans</a>
+  <a href="#coaches" onclick="toggleMenu()">Our Coaches</a>
+  <a href="#schedule" onclick="toggleMenu()">Schedule</a>
+  <a href="#offers" onclick="toggleMenu()">Offers</a>
+  <a href="#safety" onclick="toggleMenu()">Safety</a>
+  <a href="#faq" onclick="toggleMenu()">FAQ</a>
+  <a href="#blog" onclick="toggleMenu()">Blog</a>
+  <a href="#contact" onclick="toggleMenu()">Contact Us</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-circle"></div>
+  <div class="hero-bg-circle2"></div>
+  <div class="hero-content">
+    <div>
+      <div class="hero-badge">🏊 Bangalore's #1 Swim Club</div>
+      <h1>Dive Into <em>Pure Bliss</em> Every Single Day</h1>
+      <p class="hero-sub">World-class facilities, certified coaches, heated lanes, and a community that lives for the water. Book your slot in under 60 seconds.</p>
+      <div class="hero-trust">
+        <div class="stars">★★★★★</div>
+        <span>4.9/5 from 320+ Google Reviews</span>
+      </div>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollTo('#booking')">Book a Session →</button>
+        <button class="btn-outline" onclick="scrollTo('#subscriptions')">View Memberships</button>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="stat-num">25m</div><div class="stat-label">Heated Pool</div></div>
+        <div class="stat"><div class="stat-num">6AM</div><div class="stat-label">Opens Daily</div></div>
+        <div class="stat"><div class="stat-num">4</div><div class="stat-label">Pro Coaches</div></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="live-badge"><div class="live-dot"></div>Pool is OPEN now · Water: 29°C</div>
+        <div class="hero-img">
+          🏊
+          <svg class="wave-anim" viewBox="0 0 400 60" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0,30 C50,10 100,50 150,30 C200,10 250,50 300,30 C350,10 380,40 400,30 L400,60 L0,60 Z" fill="rgba(255,255,255,0.15)"/>
+          </svg>
+        </div>
+        <div class="hero-tags">
+          <div class="hero-tag">🌡️ Heated</div>
+          <div class="hero-tag">🅿️ Free Parking</div>
+          <div class="hero-tag">🚿 Change Rooms</div>
+          <div class="hero-tag">👶 Kids Lane</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" style="padding:4rem 2rem">
+  <div class="section-inner">
+    <div class="gallery-header">
+      <div>
+        <div class="section-label">Our Facility</div>
+        <h2 class="section-title" style="font-size:2rem">A Pool You'll Love Coming Back To</h2>
+      </div>
+      <a href="#contact">Request a Tour →</a>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item tall" style="grid-row:span 2">
+        <div class="g-bg" style="background:linear-gradient(135deg,#0369A1,#0EA5E9);height:100%">🏊</div>
+        <div class="g-overlay"><span>Main 25m Pool</span></div>
+      </div>
+      <div class="gallery-item wide">
+        <div class="g-bg" style="background:linear-gradient(135deg,#0F766E,#14B8A6)">🧒</div>
+        <div class="g-overlay"><span>Kids Pool & Splash Zone</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="g-bg" style="background:linear-gradient(135deg,#1D4ED8,#3B82F6)">🏋️</div>
+        <div class="g-overlay"><span>Fitness Deck</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="g-bg" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">🧖</div>
+        <div class="g-overlay"><span>Changing Rooms</span></div>
+      </div>
+      <div class="gallery-item">
+        <div class="g-bg" style="background:linear-gradient(135deg,#D97706,#FCD34D)">☕</div>
+        <div class="g-overlay"><span>Juice & Snack Bar</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="section-inner">
+    <div class="section-label">Reserve Your Lane</div>
+    <h2 class="section-title">Book a Swimming Session</h2>
+    <p class="section-sub">Choose your slot, pick your session type, and you're done. Confirmed instantly via WhatsApp.</p>
+    <div class="booking-grid">
+      <div class="booking-form">
+        <div class="form-tabs">
+          <div class="ftab active" onclick="setTab(this)">Single Session</div>
+          <div class="ftab" onclick="setTab(this)">Group Booking</div>
+          <div class="ftab" onclick="setTab(this)">Kids Class</div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Rahul Sharma" id="fname">
+          </div>
+          <div class="form-group">
+            <label>Phone</label>
+            <input type="tel" placeholder="+91 98765 43210" id="fphone">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Date</label>
+            <input type="date" id="fdate" onchange="updatePrice()">
+          </div>
+          <div class="form-group">
+            <label>Time Slot</label>
+            <select id="ftime" onchange="updatePrice()">
+              <option value="300">6:00 AM – 7:30 AM (Early Bird)</option>
+              <option value="250">7:30 AM – 9:00 AM</option>
+              <option value="250">9:00 AM – 11:00 AM</option>
+              <option value="250">11:00 AM – 1:00 PM</option>
+              <option value="250">4:00 PM – 6:00 PM</option>
+              <option value="300">6:00 PM – 8:00 PM (Peak)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Session Type</label>
+            <select id="ftype" onchange="updatePrice()">
+              <option value="0">Open Swimming</option>
+              <option value="200">Coaching Session (+₹200)</option>
+              <option value="150">Aqua Aerobics (+₹150)</option>
+              <option value="0">Lap Swimming</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Swimmers</label>
+            <select id="fnum" onchange="updatePrice()">
+              <option value="1">1 Person</option>
+              <option value="2">2 People</option>
+              <option value="3">3 People</option>
+              <option value="4">Family (4+) — 10% off</option>
+            </select>
+          </div>
+        </div>
+        <div class="price-preview">
+          <span id="price-label">Estimated total</span>
+          <strong id="price-val">₹250</strong>
+        </div>
+        <div class="form-group">
+          <label>Special Requests</label>
+          <textarea rows="2" placeholder="E.g. beginner lane, floats for kids..."></textarea>
+        </div>
+        <button class="submit-btn" onclick="showConfirm()">✓ Confirm Booking</button>
+        <div style="margin-top:1rem">
+          <div class="whatsapp-btn" onclick="alert('Opening WhatsApp...')">
+            <span style="font-size:1.25rem">💬</span> Or book instantly via WhatsApp
+          </div>
+        </div>
+      </div>
+      <div class="booking-info">
+        <div class="info-card"><div class="info-icon" style="background:#E0F2FE">🕕</div><div><h4>Pool Hours</h4><p>Mon–Sat: 6:00 AM – 9:00 PM<br>Sunday: 7:00 AM – 7:00 PM<br>Public holidays: 8:00 AM – 6:00 PM</p></div></div>
+        <div class="info-card"><div class="info-icon" style="background:#CCFBF1">💰</div><div><h4>Walk-in Rates</h4><p>Adult: ₹250/session · Child: ₹150/session<br>Family (4): ₹750 · Early bird (6–7:30 AM): ₹300<br>Members get unlimited sessions</p></div></div>
+        <div class="info-card"><div class="info-icon" style="background:#FEF3C7">📍</div><div><h4>Location</h4><p>No. 42, Aqua Lane, Koramangala<br>Bangalore – 560034<br><a href="#contact" style="color:#0369A1;font-weight:600">Get Directions →</a></p></div></div>
+        <div class="info-card"><div class="info-icon" style="background:#F0FDF4">🛡️</div><div><h4>Cancellation Policy</h4><p>Free cancellation up to 2 hours before your slot. Rescheduling allowed anytime. Members get unlimited reschedules.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBSCRIPTIONS -->
+<section id="subscriptions">
+  <div class="section-inner">
+    <div class="section-label">Membership Plans</div>
+    <h2 class="section-title">Swim More, Save More</h2>
+    <p class="section-sub">Join as a member for unlimited access, priority booking, and exclusive coaching discounts.</p>
+    <div class="toggle-wrap">
+      <span class="toggle-label">Monthly</span>
+      <div class="toggle" id="billingToggle" onclick="toggleBilling()"><div class="toggle-knob"></div></div>
+      <span class="toggle-label">Annual</span>
+      <span class="save-badge">Save 20%</span>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-name">Splash</div>
+        <div class="plan-price" id="p1">₹1,499<span class="plan-period">/month</span></div>
+        <div class="plan-desc">Ideal for occasional swimmers who want flexibility without a big commitment.</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>12 sessions per month</li>
+          <li>Open & lap swimming</li>
+          <li>Locker access included</li>
+          <li>Online priority booking</li>
+          <li>10% off retail products</li>
+          <li>App access</li>
+        </ul>
+        <button class="plan-btn" onclick="showConfirm()">Get Started</button>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-popular">⭐ Most Popular</div>
+        <div class="plan-name">Aqua Pro</div>
+        <div class="plan-price" id="p2">₹2,499<span class="plan-period">/month</span></div>
+        <div class="plan-desc">Our best-value plan for serious swimmers who want full access and coaching.</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Unlimited sessions</li>
+          <li>2 coaching sessions/month</li>
+          <li>Aqua aerobics included</li>
+          <li>Towel & locker service</li>
+          <li>2 guest passes/month</li>
+          <li>20% off all coaching</li>
+          <li>Nutrition consultation</li>
+        </ul>
+        <button class="plan-btn" onclick="showConfirm()">Join Aqua Pro</button>
+      </div>
+      <div class="plan-card">
+        <div class="plan-name">Family</div>
+        <div class="plan-price" id="p3">₹3,999<span class="plan-period">/month</span></div>
+        <div class="plan-desc">Unlimited access for up to 4 family members including kids' classes.</div>
+        <div class="plan-divider"></div>
+        <ul class="plan-features">
+          <li>Up to 4 family members</li>
+          <li>Kids swim classes included</li>
+          <li>Weekend family slots</li>
+          <li>4 coaching sessions/month</li>
+          <li>Dedicated family lane Sat–Sun</li>
+          <li>25% off merchandise</li>
+          <li>Birthday party discount</li>
+        </ul>
+        <button class="plan-btn" onclick="showConfirm()">Get Family Plan</button>
+      </div>
+    </div>
+    <p style="text-align:center;color:var(--gray);font-size:0.82rem;margin-top:1.25rem">All prices include GST · Annual members get a free swim kit worth ₹1,500</p>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="section-inner">
+    <div class="section-label">What Members Say</div>
+    <h2 class="section-title">Loved by 500+ Members</h2>
+    <div class="testimonial-grid">
+      <div class="tcard">
+        <div class="google-tag">G Google</div>
+        <div class="tstars">★★★★★</div>
+        <div class="quote">"</div>
+        <p>AquaZen completely changed my fitness routine. The coaches are patient and professional, the water is always clean, and booking is super easy. My kids love the weekend family sessions!</p>
+        <div class="tcard-author">
+          <div class="avatar" style="background:#DBEAFE;color:#1E40AF">RS</div>
+          <div><h5>Rahul Sharma</h5><span>Koramangala · Member since 2023</span></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="google-tag">G Google</div>
+        <div class="tstars">★★★★★</div>
+        <div class="quote">"</div>
+        <p>The best swimming pool in Bangalore, no contest. The early morning 6 AM slots are my favourite — peaceful, clean, and the staff are always smiling. Highly recommend the Aqua Pro plan!</p>
+        <div class="tcard-author">
+          <div class="avatar" style="background:#DCFCE7;color:#166534">PM</div>
+          <div><h5>Priya Menon</h5><span>HSR Layout · Aqua Pro Member</span></div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="google-tag">G Google</div>
+        <div class="tstars">★★★★★</div>
+        <div class="quote">"</div>
+        <p>My daughter went from afraid of water to swimming 25 laps in just 3 months! The kids coaching programme here is exceptional. Worth every rupee of the family membership.</p>
+        <div class="tcard-author">
+          <div class="avatar" style="background:#FEF3C7;color:#92400E">SK</div>
+          <div><h5>Sunita Kumar</h5><span>Indiranagar · Family Member</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="rating-summary">
+      <div>
+        <div class="big-rating">4.9</div>
+        <div class="stars" style="color:#FBBF24;font-size:1rem;margin-top:4px">★★★★★</div>
+        <div class="rating-label" style="color:rgba(255,255,255,0.5);font-size:0.75rem;margin-top:4px">320 Google Reviews</div>
+      </div>
+      <div class="rating-detail">
+        <div class="rating-bar-row"><span>5</span><div class="rating-bar"><div class="rating-fill" style="width:88%"></div></div><span class="rating-count" style="color:rgba(255,255,255,0.5)">282</span></div>
+        <div class="rating-bar-row"><span>4</span><div class="rating-bar"><div class="rating-fill" style="width:8%;background:#7DD3FC"></div></div><span class="rating-count" style="color:rgba(255,255,255,0.5)">26</span></div>
+        <div class="rating-bar-row"><span>3</span><div class="rating-bar"><div class="rating-fill" style="width:3%;background:#93C5FD"></div></div><span class="rating-count" style="color:rgba(255,255,255,0.5)">9</span></div>
+        <div class="rating-bar-row"><span>2</span><div class="rating-bar"><div class="rating-fill" style="width:1%;background:#BFDBFE"></div></div><span class="rating-count" style="color:rgba(255,255,255,0.5)">2</span></div>
+        <div class="rating-bar-row"><span>1</span><div class="rating-bar"><div class="rating-fill" style="width:0%;background:#DBEAFE"></div></div><span class="rating-count" style="color:rgba(255,255,255,0.5)">1</span></div>
+      </div>
+      <div style="text-align:center">
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:0.75rem">Share your experience</div>
+        <button style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:0.6rem 1.25rem;border-radius:10px;font-size:0.8rem;font-weight:600;cursor:pointer" onclick="alert('Opening Google Reviews...')">Write a Review</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COACHES -->
+<section id="coaches">
+  <div class="section-inner">
+    <div class="section-label">Meet the Team</div>
+    <h2 class="section-title">Certified Expert Coaches</h2>
+    <p class="section-sub">All our coaches are certified by the Swimming Federation of India and have 5+ years of teaching experience.</p>
+    <div class="coaches-grid">
+      <div class="coach-card">
+        <div class="coach-img" style="background:linear-gradient(135deg,#0369A1,#38BDF8)">🧑‍🏫</div>
+        <div class="coach-info"><h4>Coach Arjun Rao</h4><div class="coach-role">Head Coach</div><div class="coach-desc">National swimmer. 10+ years coaching adults and competitive swimmers.</div><div class="coach-badge">🏅 SFI Certified</div></div>
+      </div>
+      <div class="coach-card">
+        <div class="coach-img" style="background:linear-gradient(135deg,#0F766E,#5EEAD4)">👩‍🏫</div>
+        <div class="coach-info"><h4>Coach Divya Nair</h4><div class="coach-role">Kids Specialist</div><div class="coach-desc">Specialist in beginner and children's swimming. 7 years experience.</div><div class="coach-badge">🏅 FINA Certified</div></div>
+      </div>
+      <div class="coach-card">
+        <div class="coach-img" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">🧑</div>
+        <div class="coach-info"><h4>Coach Kiran Bhat</h4><div class="coach-role">Aqua Fitness</div><div class="coach-desc">Aqua aerobics and fitness expert. Runs popular 6 AM power sessions.</div><div class="coach-badge">🏅 AAI Certified</div></div>
+      </div>
+      <div class="coach-card">
+        <div class="coach-img" style="background:linear-gradient(135deg,#BE185D,#F9A8D4)">👩</div>
+        <div class="coach-info"><h4>Coach Meena Pillai</h4><div class="coach-role">Competitive Training</div><div class="coach-desc">Former state champion. Trains competitive youth swimmers for events.</div><div class="coach-badge">🏅 SFI Certified</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section id="schedule">
+  <div class="section-inner">
+    <div class="section-label">Weekly Timetable</div>
+    <h2 class="section-title">Pool Schedule</h2>
+    <p class="section-sub">Plan your week with our full schedule. Availability updates daily — book early to secure your slot.</p>
+    <div class="schedule-wrap">
+      <table class="schedule-table">
+        <thead>
+          <tr>
+            <th>Time Slot</th><th>Mon</th><th>Tue</th><th>Wed</th><th>Thu</th><th>Fri</th><th>Sat</th><th>Sun</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>6:00–7:30 AM</td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-coach">Coaching</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-coach">Coaching</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-aqua">Aqua Fit</span></td><td><span class="slot-pill slot-open">Open Swim</span></td></tr>
+          <tr><td>7:30–9:00 AM</td><td><span class="slot-pill slot-full">Full</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-full">Full</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-full">Full</span></td><td><span class="slot-pill slot-kids">Kids Class</span></td><td><span class="slot-pill slot-kids">Kids Class</span></td></tr>
+          <tr><td>9:00–11:00 AM</td><td><span class="slot-pill slot-kids">Kids Class</span></td><td><span class="slot-pill slot-kids">Kids Class</span></td><td><span class="slot-pill slot-kids">Kids Class</span></td><td><span class="slot-pill slot-kids">Kids Class</span></td><td><span class="slot-pill slot-kids">Kids Class</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-open">Open Swim</span></td></tr>
+          <tr><td>11:00 AM–1 PM</td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-aqua">Aqua Fit</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-aqua">Aqua Fit</span></td><td><span class="slot-pill slot-coach">Coaching</span></td><td><span class="slot-empty">Closed</span></td></tr>
+          <tr><td>4:00–6:00 PM</td><td><span class="slot-pill slot-coach">Coaching</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-coach">Coaching</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-coach">Coaching</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-open">Open Swim</span></td></tr>
+          <tr><td>6:00–8:00 PM</td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-aqua">Aqua Fit</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-pill slot-aqua">Aqua Fit</span></td><td><span class="slot-pill slot-full">Full</span></td><td><span class="slot-pill slot-open">Open Swim</span></td><td><span class="slot-empty">Closed</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:1rem">
+      <span class="slot-pill slot-open">Open Swim</span>
+      <span class="slot-pill slot-coach">Coaching</span>
+      <span class="slot-pill slot-kids">Kids Class</span>
+      <span class="slot-pill slot-aqua">Aqua Aerobics</span>
+      <span class="slot-pill slot-full">Fully Booked</span>
+      <span style="font-size:0.78rem;color:var(--gray);margin-left:0.5rem;align-self:center">* Schedule subject to change. Check app for live availability.</span>
+    </div>
+  </div>
+</section>
+
+<!-- OFFERS -->
+<section id="offers">
+  <div class="section-inner">
+    <div class="section-label">Limited Time Deals</div>
+    <h2 class="section-title">Current Offers & Promotions</h2>
+    <div class="offers-grid">
+      <div class="offer-card gold">
+        <div class="offer-expire">Ends Jun 30</div>
+        <div class="offer-inner">
+          <div>
+            <div class="offer-tag">Summer Special</div>
+            <div class="offer-title">First Month Free</div>
+            <div class="offer-desc">Sign up for any annual plan and get your first month absolutely free. No hidden charges, cancel anytime.</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem">
+            <div class="offer-cta" onclick="scrollTo('#subscriptions')">Claim Offer →</div>
+            <div class="countdown" id="cdown">14d 06:22:10</div>
+          </div>
+        </div>
+      </div>
+      <div class="offer-card blue">
+        <div class="offer-inner">
+          <div>
+            <div class="offer-tag">Kids Swim</div>
+            <div class="offer-title">50% Off Kids Coaching</div>
+            <div class="offer-desc">Children under 12 get certified swim coaching at half price. Batch timings: 7 AM & 4 PM daily.</div>
+          </div>
+          <div class="offer-cta" onclick="scrollTo('#booking')">Book Now →</div>
+        </div>
+      </div>
+      <div class="offer-card teal">
+        <div class="offer-expire">New!</div>
+        <div class="offer-inner">
+          <div>
+            <div class="offer-tag">Refer a Friend</div>
+            <div class="offer-title">Both Save ₹500</div>
+            <div class="offer-desc">Bring a friend on board and both of you instantly get ₹500 off next month. No limit on referrals!</div>
+          </div>
+          <div class="offer-cta" onclick="alert('Share link copied!')">Share & Save →</div>
+        </div>
+      </div>
+      <div class="offer-card coral">
+        <div class="offer-inner">
+          <div>
+            <div class="offer-tag">Corporate</div>
+            <div class="offer-title">Group Packages for Teams</div>
+            <div class="offer-desc">Enroll 10+ employees and get custom pricing, dedicated lanes, and flexible monthly billing.</div>
+          </div>
+          <div class="offer-cta" onclick="scrollTo('#contact')">Contact Us →</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SAFETY -->
+<section id="safety">
+  <div class="section-inner">
+    <div class="section-label">Your Safety Comes First</div>
+    <h2 class="section-title">Pool Safety Guidelines</h2>
+    <p class="section-sub">We maintain the highest safety standards in Bangalore. Please read all guidelines before entering the pool area.</p>
+    <div class="safety-grid">
+      <div class="safety-rules">
+        <div class="rule-card"><div class="rule-icon" style="background:#FEE2E2">🚫</div><div class="rule-content"><h4>No Diving in Shallow End</h4><p>Depth below 1.5m is strictly no-diving. Serious injury risk — this rule is enforced at all times.</p></div></div>
+        <div class="rule-card"><div class="rule-icon" style="background:#FEF3C7">👁️</div><div class="rule-content"><h4>Children Must Be Supervised</h4><p>Children under 10 must be accompanied by a responsible adult at all times in and around the pool.</p></div></div>
+        <div class="rule-card"><div class="rule-icon" style="background:#CCFBF1">🚿</div><div class="rule-content"><h4>Shower Before Entering</h4><p>All swimmers must shower in the changing rooms before entering the pool to maintain water quality.</p></div></div>
+        <div class="rule-card"><div class="rule-icon" style="background:#DBEAFE">🩱</div><div class="rule-content"><h4>Approved Swimwear Only</h4><p>Only proper swimwear is permitted. Regular clothing, denim, and shoes are not allowed in the pool.</p></div></div>
+        <div class="rule-card"><div class="rule-icon" style="background:#FEE2E2">🏃</div><div class="rule-content"><h4>No Running Near Poolside</h4><p>Running, pushing, and rough play are prohibited on pool decks to prevent slips and accidents.</p></div></div>
+        <div class="rule-card"><div class="rule-icon" style="background:#F3E8FF">🏥</div><div class="rule-content"><h4>Declare Health Conditions</h4><p>Swimmers with open wounds, skin infections, or fever must not enter. Inform staff of any medical conditions before swimming.</p></div></div>
+      </div>
+      <div>
+        <div class="safety-alert">
+          <h4>⚠️ Emergency Procedure</h4>
+          <p>In any emergency: raise your hand and call for the lifeguard immediately. Certified lifeguards are on duty during all pool hours. Emergency exits are clearly marked in green. AED defibrillator at main reception. First-aid kit at poolside station. Nearest hospital: Manipal Hospital, 1.2 km (4 min drive).</p>
+        </div>
+        <h4 style="font-weight:700;color:var(--navy);margin-bottom:0.75rem;font-size:0.9rem">Emergency Contacts</h4>
+        <div class="safety-contacts">
+          <div class="contact-pill"><div style="font-size:0.7rem;color:rgba(255,255,255,0.5);margin-bottom:4px">🏊 Lifeguard</div><div class="phone">1800-000-01</div><div class="role">On duty always</div></div>
+          <div class="contact-pill"><div style="font-size:0.7rem;color:rgba(255,255,255,0.5);margin-bottom:4px">🚑 Ambulance</div><div class="phone">108</div><div class="role">Emergency only</div></div>
+          <div class="contact-pill"><div style="font-size:0.7rem;color:rgba(255,255,255,0.5);margin-bottom:4px">🏥 Pool Manager</div><div class="phone">+91 98765 00002</div><div class="role">Pool queries</div></div>
+          <div class="contact-pill"><div style="font-size:0.7rem;color:rgba(255,255,255,0.5);margin-bottom:4px">💬 WhatsApp</div><div class="phone">+91 98765 00001</div><div class="role">Bookings & info</div></div>
+        </div>
+        <div class="water-status">
+          <p style="font-weight:700;color:#166534;margin-bottom:0.75rem;font-size:0.875rem">✅ Live Water Quality — All Clear</p>
+          <div class="water-status-row"><span class="ws-label">pH Level</span><span class="ws-value">7.4 (Ideal: 7.2–7.6)</span></div>
+          <div class="ws-bar"><div class="ws-fill" style="width:72%"></div></div>
+          <div class="water-status-row"><span class="ws-label">Chlorine</span><span class="ws-value">1.5 ppm (Ideal: 1–3 ppm)</span></div>
+          <div class="ws-bar"><div class="ws-fill" style="width:50%"></div></div>
+          <div class="water-status-row"><span class="ws-label">Water Temp</span><span class="ws-value">29°C</span></div>
+          <div style="font-size:0.75rem;color:#166534;margin-top:0.5rem">Last tested today at 6:00 AM · Next test: 10:00 AM</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="section-inner">
+    <div class="section-label">Common Questions</div>
+    <h2 class="section-title">Frequently Asked Questions</h2>
+    <p class="section-sub">Everything you need to know before your first visit.</p>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do I need to know how to swim to join? <div class="faq-icon">+</div></div>
+        <div class="faq-a">Absolutely not! We welcome complete beginners. We have dedicated beginner lanes, floats, and certified coaches who specialise in teaching non-swimmers of all ages. Our Learn-to-Swim programme for adults and kids is one of our most popular offerings.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">What should I bring for my first visit? <div class="faq-icon">+</div></div>
+        <div class="faq-a">Bring a swimsuit (proper swimwear is mandatory — no regular clothes), swimming cap (available for purchase at the front desk), goggles, a towel, and flip-flops for the changing area. We have lockers available. Personal toiletries are welcome.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Can I put my child in the kids swimming class? What age group? <div class="faq-icon">+</div></div>
+        <div class="faq-a">Yes! Our kids' programme accepts children from age 4 onwards. We have separate age-group batches: 4–7 years, 8–12 years, and teens (13–17). Classes run Mon–Sat at 9 AM and 4 PM. A parent or guardian must be present on the premises for children under 8.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">How do I cancel or reschedule a booking? <div class="faq-icon">+</div></div>
+        <div class="faq-a">You can cancel or reschedule any session free of charge up to 2 hours before your slot via WhatsApp, our website, or by calling the front desk. For members, unlimited reschedules are available. Walk-in sessions are non-refundable but can be rescheduled within the same week.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is the pool heated? What is the water temperature? <div class="faq-icon">+</div></div>
+        <div class="faq-a">Yes, our pool is heated year-round and maintained between 28–30°C for comfortable swimming in all weather. The water quality is tested every 4 hours, and live readings are displayed on our website and at the pool entrance. We use a state-of-the-art UV + chlorine filtration system.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Do you offer corporate or group memberships? <div class="faq-icon">+</div></div>
+        <div class="faq-a">Yes! We have tailored corporate packages for companies wanting to offer wellness benefits to their employees. Groups of 10 or more get custom pricing, dedicated time slots, and flexible invoicing. Contact us at hello@aquazen.in or call us for a custom quote.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q" onclick="toggleFaq(this)">Is there parking available? <div class="faq-icon">+</div></div>
+        <div class="faq-a">Yes, we have free dedicated parking for 40+ vehicles within the premises. Motorcycle and bicycle parking is also available. We are also accessible by auto and cab — we're a 5-minute walk from the Koramangala bus stop.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section id="blog">
+  <div class="section-inner">
+    <div class="section-label">Tips & Guides</div>
+    <h2 class="section-title">From the AquaZen Blog</h2>
+    <p class="section-sub">Swim tips, nutrition advice, and safety guides from our certified coaches.</p>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#0369A1,#38BDF8)">🏊</div>
+        <div class="blog-body">
+          <div class="blog-cat">Technique</div>
+          <h4>5 Common Swimming Mistakes Beginners Make (And How to Fix Them)</h4>
+          <p>From incorrect breathing to poor kicking technique — our head coach Arjun breaks down the top mistakes and how to correct them.</p>
+          <div class="blog-meta"><span>Coach Arjun Rao</span><span>·</span><span>5 min read</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#0F766E,#5EEAD4)">🧒</div>
+        <div class="blog-body">
+          <div class="blog-cat">Kids & Parents</div>
+          <h4>At What Age Should My Child Start Swimming Lessons?</h4>
+          <p>We answer the most common question from new parents — and share what to expect from your child's first few lessons at AquaZen.</p>
+          <div class="blog-meta"><span>Coach Divya Nair</span><span>·</span><span>4 min read</span></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <div class="blog-img" style="background:linear-gradient(135deg,#7C3AED,#A78BFA)">💪</div>
+        <div class="blog-body">
+          <div class="blog-cat">Fitness</div>
+          <h4>Why Aqua Aerobics is the Best Low-Impact Workout for All Ages</h4>
+          <p>Aqua fitness burns as many calories as running but is 10x easier on your joints. Coach Kiran explains why you should try it this week.</p>
+          <div class="blog-meta"><span>Coach Kiran Bhat</span><span>·</span><span>6 min read</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" style="padding:0">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <div class="section-label" style="color:rgba(56,189,248,0.8)">Get in Touch</div>
+      <h2>Visit Us or Drop Us a Line</h2>
+      <p>We'd love to hear from you — whether it's a question about memberships, coaching, or organising a swim event at our facility.</p>
+      <div class="contact-item"><div class="c-icon">📍</div><div><div class="c-label">Address</div><div class="c-value">No. 42, Aqua Lane, Koramangala<br>Bangalore – 560034, Karnataka</div></div></div>
+      <div class="contact-item"><div class="c-icon">📞</div><div><div class="c-label">Phone</div><div class="c-value">+91 98765 00001</div></div></div>
+      <div class="contact-item"><div class="c-icon">✉️</div><div><div class="c-label">Email</div><div class="c-value">hello@aquazen.in</div></div></div>
+      <div class="contact-item"><div class="c-icon">🕕</div><div><div class="c-label">Hours</div><div class="c-value">Mon–Sat 6 AM – 9 PM · Sun 7 AM – 7 PM</div></div></div>
+      <div class="map-placeholder" onclick="alert('Opens Google Maps')">
+        <span style="font-size:2rem">🗺️</span>
+        <span>Click to open in Google Maps</span>
+        <span style="font-size:0.75rem">No. 42, Aqua Lane, Koramangala, Bangalore</span>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:#fff;margin-bottom:1.5rem">Send Us a Message</h3>
+      <div class="form-row">
+        <div class="form-group"><label>Name</label><input type="text" placeholder="Your name"></div>
+        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+      </div>
+      <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+      <div class="form-group">
+        <label>Topic</label>
+        <select>
+          <option>Membership Enquiry</option>
+          <option>Booking Help</option>
+          <option>Kids Coaching</option>
+          <option>Corporate Package</option>
+          <option>Feedback</option>
+          <option>Other</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Tell us how we can help..."></textarea></div>
+      <button class="submit-btn" onclick="showConfirm()">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">AquaZen</div>
+        <p class="footer-desc">Bangalore's premier swimming destination. World-class facilities, certified coaches, and a community that loves the water. Open 365 days a year in Koramangala.</p>
+        <div class="footer-social">
+          <div class="social-btn">📘</div>
+          <div class="social-btn">📸</div>
+          <div class="social-btn">🐦</div>
+          <div class="social-btn">▶️</div>
+        </div>
+        <div class="footer-cert" style="margin-top:1.25rem">
+          <p><strong>Certifications & Affiliations</strong><br>🏅 Swimming Federation of India · 🏅 FINA Affiliated Club · ✅ BDA Licensed · ✅ ISO 9001 Hygiene Certified</p>
+        </div>
+      </div>
+      <div>
+        <div class="footer-heading">Navigate</div>
+        <ul class="footer-links">
+          <li><a href="#gallery">Photo Gallery</a></li>
+          <li><a href="#booking">Book a Session</a></li>
+          <li><a href="#subscriptions">Memberships</a></li>
+          <li><a href="#coaches">Our Coaches</a></li>
+          <li><a href="#schedule">Pool Schedule</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Services</div>
+        <ul class="footer-links">
+          <li><a href="#">Open Swimming</a></li>
+          <li><a href="#">Kids Classes</a></li>
+          <li><a href="#">Aqua Aerobics</a></li>
+          <li><a href="#">Private Coaching</a></li>
+          <li><a href="#">Corporate Wellness</a></li>
+          <li><a href="#">Pool Events</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="#">📍 Koramangala, Bangalore</a></li>
+          <li><a href="#">📞 +91 98765 00001</a></li>
+          <li><a href="#">✉️ hello@aquazen.in</a></li>
+          <li><a href="#">💬 WhatsApp Us</a></li>
+        </ul>
+        <div style="margin-top:1rem;background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:10px;padding:0.875rem">
+          <p style="font-size:0.78rem;color:rgba(255,255,255,0.5);margin-bottom:0.5rem">Subscribe for tips & offers</p>
+          <div style="display:flex;gap:0.5rem">
+            <input type="email" placeholder="your@email.com" style="flex:1;font-size:0.78rem;padding:0.5rem 0.75rem;background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;color:#fff">
+            <button style="background:var(--blue-acc);color:var(--navy);border:none;padding:0.5rem 0.75rem;border-radius:8px;font-weight:700;font-size:0.78rem;cursor:pointer">→</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 AquaZen Pool & Swim Club. All rights reserved.</span>
+      <span><a href="#" style="color:rgba(255,255,255,0.35)">Privacy Policy</a> · <a href="#" style="color:rgba(255,255,255,0.35)">Terms of Use</a> · <a href="#" style="color:rgba(255,255,255,0.35)">Refund Policy</a> · <a href="#" style="color:rgba(255,255,255,0.35)">Sitemap</a></span>
+    </div>
+  </div>
+</footer>
+
+<!-- LIVE CHAT BUBBLE -->
+<div class="chat-bubble">
+  <div class="chat-popup" id="chatPopup">
+    <h5>👋 Hi there! How can we help?</h5>
+    <p>Chat with us on WhatsApp or call us directly. We usually reply in minutes!</p>
+    <div class="chat-popup-btns">
+      <div class="chat-btn-wa" onclick="alert('Opening WhatsApp...')">💬 Chat on WhatsApp</div>
+      <div class="chat-btn-call" onclick="alert('Calling...')">📞 Call Us Now</div>
+    </div>
+  </div>
+  <div class="chat-fab" onclick="toggleChat()" style="position:relative">
+    💬
+    <div class="chat-notif" id="chatNotif">1</div>
+  </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="confirmModal" onclick="this.classList.remove('active')">
+  <div class="modal" onclick="event.stopPropagation()">
+    <div style="font-size:3rem;margin-bottom:1rem">🎉</div>
+    <h3>All Done!</h3>
+    <p>Your booking is confirmed. We've sent a WhatsApp confirmation to your number. See you at the pool — remember to bring your swimwear and towel!</p>
+    <button class="modal-close" onclick="document.getElementById('confirmModal').classList.remove('active')">Got It!</button>
+  </div>
+</div>
+
+<script>
+// Nav scroll active
+window.addEventListener('scroll',()=>{
+  const sections=document.querySelectorAll('section[id]');
+  const links=document.querySelectorAll('.nav-links a');
+  let cur='';
+  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id});
+  links.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active')});
+});
+
+// Hamburger
+function toggleMenu(){
+  const m=document.getElementById('mobileMenu');
+  m.classList.toggle('open');
+}
+
+// Scroll helper
+function scrollTo(id){
+  const el=document.querySelector(id);
+  if(el)el.scrollIntoView({behavior:'smooth'});
+}
+
+// Booking price calculator
+function updatePrice(){
+  const slotEl=document.getElementById('ftime');
+  const typeEl=document.getElementById('ftype');
+  const numEl=document.getElementById('fnum');
+  if(!slotEl)return;
+  const base=parseInt(slotEl.options[slotEl.selectedIndex].value)||250;
+  const extra=parseInt(typeEl.options[typeEl.selectedIndex].value)||0;
+  const num=parseInt(numEl.options[numEl.selectedIndex].value)||1;
+  let total=(base+extra)*num;
+  if(num>=4)total=Math.round(total*0.9);
+  document.getElementById('price-val').textContent='₹'+total.toLocaleString('en-IN');
+}
+
+// Tab switcher
+function setTab(el){
+  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+
+// Billing toggle
+let annual=false;
+const prices=[[1499,14990],[2499,23990],[3999,38390]];
+function toggleBilling(){
+  annual=!annual;
+  const t=document.getElementById('billingToggle');
+  t.classList.toggle('on',annual);
+  ['p1','p2','p3'].forEach((id,i)=>{
+    const el=document.getElementById(id);
+    el.innerHTML=annual?'₹'+prices[i][1].toLocaleString('en-IN')+'<span class="plan-period">/year</span>':'₹'+prices[i][0].toLocaleString('en-IN')+'<span class="plan-period">/month</span>';
+  });
+}
+
+// FAQ
+function toggleFaq(el){
+  const item=el.parentElement;
+  const isOpen=item.classList.contains('open');
+  document.querySelectorAll('.faq-item.open').forEach(f=>f.classList.remove('open'));
+  if(!isOpen)item.classList.add('open');
+}
+
+// Modal
+function showConfirm(){
+  document.getElementById('confirmModal').classList.add('active');
+}
+
+// Chat bubble
+let chatOpen=false;
+function toggleChat(){
+  chatOpen=!chatOpen;
+  document.getElementById('chatPopup').classList.toggle('show',chatOpen);
+  document.getElementById('chatNotif').style.display=chatOpen?'none':'flex';
+}
+
+// Countdown timer
+function updateCountdown(){
+  const end=new Date('2025-06-30T23:59:59');
+  const now=new Date();
+  const diff=end-now;
+  if(diff<=0){document.getElementById('cdown').textContent='Expired';return}
+  const d=Math.floor(diff/86400000);
+  const h=Math.floor((diff%86400000)/3600000);
+  const m=Math.floor((diff%3600000)/60000);
+  const s=Math.floor((diff%60000)/1000);
+  document.getElementById('cdown').textContent=d+'d '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+}
+setInterval(updateCountdown,1000);
+updateCountdown();
+
+// Set today as min date for booking
+const dateInput=document.getElementById('fdate');
+if(dateInput){const today=new Date().toISOString().split('T')[0];dateInput.setAttribute('min',today);}
+updatePrice();
+</script>
+</body>
+</html>
