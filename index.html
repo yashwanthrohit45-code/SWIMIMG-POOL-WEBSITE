@@ -5,7 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AquaZen Pool & Swim Club – Bangalore's Best Swimming Pool</title>
 <meta name="description" content="AquaZen Pool & Swim Club – Bangalore's premier swimming destination. Book slots, join memberships, kids coaching, aqua aerobics. Open 365 days in Koramangala.">
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self';">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta http-equiv="Permissions-Policy" content="camera=(), microphone=(), geolocation=(), payment=()">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" crossorigin="anonymous">
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -369,21 +373,21 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
     <li><a href="#contact">Contact</a></li>
     <li><a href="#booking" class="nav-cta">Book Now →</a></li>
   </ul>
-  <div class="hamburger" onclick="toggleMenu()" id="ham">
+  <div class="hamburger" id="ham">
     <span></span><span></span><span></span>
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
-  <a href="#booking" onclick="toggleMenu()">Book a Session</a>
-  <a href="#subscriptions" onclick="toggleMenu()">Membership Plans</a>
-  <a href="#coaches" onclick="toggleMenu()">Our Coaches</a>
-  <a href="#schedule" onclick="toggleMenu()">Schedule</a>
-  <a href="#offers" onclick="toggleMenu()">Offers</a>
-  <a href="#safety" onclick="toggleMenu()">Safety</a>
-  <a href="#faq" onclick="toggleMenu()">FAQ</a>
-  <a href="#blog" onclick="toggleMenu()">Blog</a>
-  <a href="#contact" onclick="toggleMenu()">Contact Us</a>
+  <a href="#gallery" class="mobile-nav-link">Gallery</a>
+  <a href="#booking" class="mobile-nav-link">Book a Session</a>
+  <a href="#subscriptions" class="mobile-nav-link">Membership Plans</a>
+  <a href="#coaches" class="mobile-nav-link">Our Coaches</a>
+  <a href="#schedule" class="mobile-nav-link">Schedule</a>
+  <a href="#offers" class="mobile-nav-link">Offers</a>
+  <a href="#safety" class="mobile-nav-link">Safety</a>
+  <a href="#faq" class="mobile-nav-link">FAQ</a>
+  <a href="#blog" class="mobile-nav-link">Blog</a>
+  <a href="#contact" class="mobile-nav-link">Contact Us</a>
 </div>
 
 <!-- HERO -->
@@ -400,8 +404,8 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
         <span>4.9/5 from 320+ Google Reviews</span>
       </div>
       <div class="hero-btns">
-        <button class="btn-primary" onclick="scrollTo('#booking')">Book a Session →</button>
-        <button class="btn-outline" onclick="scrollTo('#subscriptions')">View Memberships</button>
+        <button class="btn-primary" data-scroll="#booking">Book a Session →</button>
+        <button class="btn-outline" data-scroll="#subscriptions">View Memberships</button>
       </div>
       <div class="hero-stats">
         <div class="stat"><div class="stat-num">25m</div><div class="stat-label">Heated Pool</div></div>
@@ -473,28 +477,32 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
     <div class="booking-grid">
       <div class="booking-form">
         <div class="form-tabs">
-          <div class="ftab active" onclick="setTab(this)">Single Session</div>
-          <div class="ftab" onclick="setTab(this)">Group Booking</div>
-          <div class="ftab" onclick="setTab(this)">Kids Class</div>
+          <div class="ftab active" data-tab="single">Single Session</div>
+          <div class="ftab" data-tab="group">Group Booking</div>
+          <div class="ftab" data-tab="kids">Kids Class</div>
+        </div>
+        <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true">
+          <label for="az_website">Leave blank</label>
+          <input type="text" id="az_website" name="az_website" tabindex="-1" autocomplete="off">
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Full Name</label>
-            <input type="text" placeholder="Rahul Sharma" id="fname">
+            <label for="fname">Full Name</label>
+            <input type="text" placeholder="Rahul Sharma" id="fname" required minlength="2" maxlength="80" pattern="[a-zA-Z\s.\-']{2,80}" autocomplete="name">
           </div>
           <div class="form-group">
-            <label>Phone</label>
-            <input type="tel" placeholder="+91 98765 43210" id="fphone">
+            <label for="fphone">Phone</label>
+            <input type="tel" placeholder="+91 98765 43210" id="fphone" required pattern="[\+]?[0-9\s\-]{10,15}" maxlength="16" autocomplete="tel">
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Date</label>
-            <input type="date" id="fdate" onchange="updatePrice()">
+            <label for="fdate">Date</label>
+            <input type="date" id="fdate" required>
           </div>
           <div class="form-group">
-            <label>Time Slot</label>
-            <select id="ftime" onchange="updatePrice()">
+            <label for="ftime">Time Slot</label>
+            <select id="ftime" required>
               <option value="300">6:00 AM – 7:30 AM (Early Bird)</option>
               <option value="250">7:30 AM – 9:00 AM</option>
               <option value="250">9:00 AM – 11:00 AM</option>
@@ -506,8 +514,8 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
         </div>
         <div class="form-row">
           <div class="form-group">
-            <label>Session Type</label>
-            <select id="ftype" onchange="updatePrice()">
+            <label for="ftype">Session Type</label>
+            <select id="ftype" required>
               <option value="0">Open Swimming</option>
               <option value="200">Coaching Session (+₹200)</option>
               <option value="150">Aqua Aerobics (+₹150)</option>
@@ -515,8 +523,8 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
             </select>
           </div>
           <div class="form-group">
-            <label>Swimmers</label>
-            <select id="fnum" onchange="updatePrice()">
+            <label for="fnum">Swimmers</label>
+            <select id="fnum" required>
               <option value="1">1 Person</option>
               <option value="2">2 People</option>
               <option value="3">3 People</option>
@@ -529,12 +537,12 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
           <strong id="price-val">₹250</strong>
         </div>
         <div class="form-group">
-          <label>Special Requests</label>
-          <textarea rows="2" placeholder="E.g. beginner lane, floats for kids..."></textarea>
+          <label for="frequests">Special Requests</label>
+          <textarea rows="2" placeholder="E.g. beginner lane, floats for kids..." id="frequests" maxlength="500"></textarea>
         </div>
-        <button class="submit-btn" onclick="showConfirm()">✓ Confirm Booking</button>
+        <button class="submit-btn" id="bookingSubmit" type="button">✓ Confirm Booking</button>
         <div style="margin-top:1rem">
-          <div class="whatsapp-btn" onclick="alert('Opening WhatsApp...')">
+          <div class="whatsapp-btn" id="whatsappBtn">
             <span style="font-size:1.25rem">💬</span> Or book instantly via WhatsApp
           </div>
         </div>
@@ -557,7 +565,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
     <p class="section-sub">Join as a member for unlimited access, priority booking, and exclusive coaching discounts.</p>
     <div class="toggle-wrap">
       <span class="toggle-label">Monthly</span>
-      <div class="toggle" id="billingToggle" onclick="toggleBilling()"><div class="toggle-knob"></div></div>
+      <div class="toggle" id="billingToggle"><div class="toggle-knob"></div></div>
       <span class="toggle-label">Annual</span>
       <span class="save-badge">Save 20%</span>
     </div>
@@ -575,7 +583,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
           <li>10% off retail products</li>
           <li>App access</li>
         </ul>
-        <button class="plan-btn" onclick="showConfirm()">Get Started</button>
+        <button class="plan-btn" data-action="subscribe">Get Started</button>
       </div>
       <div class="plan-card featured">
         <div class="plan-popular">⭐ Most Popular</div>
@@ -592,7 +600,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
           <li>20% off all coaching</li>
           <li>Nutrition consultation</li>
         </ul>
-        <button class="plan-btn" onclick="showConfirm()">Join Aqua Pro</button>
+        <button class="plan-btn" data-action="subscribe">Join Aqua Pro</button>
       </div>
       <div class="plan-card">
         <div class="plan-name">Family</div>
@@ -608,7 +616,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
           <li>25% off merchandise</li>
           <li>Birthday party discount</li>
         </ul>
-        <button class="plan-btn" onclick="showConfirm()">Get Family Plan</button>
+        <button class="plan-btn" data-action="subscribe">Get Family Plan</button>
       </div>
     </div>
     <p style="text-align:center;color:var(--gray);font-size:0.82rem;margin-top:1.25rem">All prices include GST · Annual members get a free swim kit worth ₹1,500</p>
@@ -667,7 +675,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
       </div>
       <div style="text-align:center">
         <div style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:0.75rem">Share your experience</div>
-        <button style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:0.6rem 1.25rem;border-radius:10px;font-size:0.8rem;font-weight:600;cursor:pointer" onclick="alert('Opening Google Reviews...')">Write a Review</button>
+        <button style="background:rgba(255,255,255,0.1);color:#fff;border:1px solid rgba(255,255,255,0.2);padding:0.6rem 1.25rem;border-radius:10px;font-size:0.8rem;font-weight:600;cursor:pointer" id="reviewBtn">Write a Review</button>
       </div>
     </div>
   </div>
@@ -749,7 +757,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
             <div class="offer-desc">Sign up for any annual plan and get your first month absolutely free. No hidden charges, cancel anytime.</div>
           </div>
           <div style="display:flex;align-items:center;gap:1rem">
-            <div class="offer-cta" onclick="scrollTo('#subscriptions')">Claim Offer →</div>
+            <div class="offer-cta" data-scroll="#subscriptions">Claim Offer →</div>
             <div class="countdown" id="cdown">14d 06:22:10</div>
           </div>
         </div>
@@ -761,7 +769,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
             <div class="offer-title">50% Off Kids Coaching</div>
             <div class="offer-desc">Children under 12 get certified swim coaching at half price. Batch timings: 7 AM & 4 PM daily.</div>
           </div>
-          <div class="offer-cta" onclick="scrollTo('#booking')">Book Now →</div>
+          <div class="offer-cta" data-scroll="#booking">Book Now →</div>
         </div>
       </div>
       <div class="offer-card teal">
@@ -772,7 +780,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
             <div class="offer-title">Both Save ₹500</div>
             <div class="offer-desc">Bring a friend on board and both of you instantly get ₹500 off next month. No limit on referrals!</div>
           </div>
-          <div class="offer-cta" onclick="alert('Share link copied!')">Share & Save →</div>
+          <div class="offer-cta" id="shareBtn">Share & Save →</div>
         </div>
       </div>
       <div class="offer-card coral">
@@ -782,7 +790,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
             <div class="offer-title">Group Packages for Teams</div>
             <div class="offer-desc">Enroll 10+ employees and get custom pricing, dedicated lanes, and flexible monthly billing.</div>
           </div>
-          <div class="offer-cta" onclick="scrollTo('#contact')">Contact Us →</div>
+          <div class="offer-cta" data-scroll="#contact">Contact Us →</div>
         </div>
       </div>
     </div>
@@ -838,31 +846,31 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
     <p class="section-sub">Everything you need to know before your first visit.</p>
     <div class="faq-list">
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Do I need to know how to swim to join? <div class="faq-icon">+</div></div>
+        <div class="faq-q" data-action="faq-toggle">Do I need to know how to swim to join? <div class="faq-icon">+</div></div>
         <div class="faq-a">Absolutely not! We welcome complete beginners. We have dedicated beginner lanes, floats, and certified coaches who specialise in teaching non-swimmers of all ages. Our Learn-to-Swim programme for adults and kids is one of our most popular offerings.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">What should I bring for my first visit? <div class="faq-icon">+</div></div>
+        <div class="faq-q" data-action="faq-toggle">What should I bring for my first visit? <div class="faq-icon">+</div></div>
         <div class="faq-a">Bring a swimsuit (proper swimwear is mandatory — no regular clothes), swimming cap (available for purchase at the front desk), goggles, a towel, and flip-flops for the changing area. We have lockers available. Personal toiletries are welcome.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Can I put my child in the kids swimming class? What age group? <div class="faq-icon">+</div></div>
+        <div class="faq-q" data-action="faq-toggle">Can I put my child in the kids swimming class? What age group? <div class="faq-icon">+</div></div>
         <div class="faq-a">Yes! Our kids' programme accepts children from age 4 onwards. We have separate age-group batches: 4–7 years, 8–12 years, and teens (13–17). Classes run Mon–Sat at 9 AM and 4 PM. A parent or guardian must be present on the premises for children under 8.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">How do I cancel or reschedule a booking? <div class="faq-icon">+</div></div>
+        <div class="faq-q" data-action="faq-toggle">How do I cancel or reschedule a booking? <div class="faq-icon">+</div></div>
         <div class="faq-a">You can cancel or reschedule any session free of charge up to 2 hours before your slot via WhatsApp, our website, or by calling the front desk. For members, unlimited reschedules are available. Walk-in sessions are non-refundable but can be rescheduled within the same week.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Is the pool heated? What is the water temperature? <div class="faq-icon">+</div></div>
+        <div class="faq-q" data-action="faq-toggle">Is the pool heated? What is the water temperature? <div class="faq-icon">+</div></div>
         <div class="faq-a">Yes, our pool is heated year-round and maintained between 28–30°C for comfortable swimming in all weather. The water quality is tested every 4 hours, and live readings are displayed on our website and at the pool entrance. We use a state-of-the-art UV + chlorine filtration system.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Do you offer corporate or group memberships? <div class="faq-icon">+</div></div>
+        <div class="faq-q" data-action="faq-toggle">Do you offer corporate or group memberships? <div class="faq-icon">+</div></div>
         <div class="faq-a">Yes! We have tailored corporate packages for companies wanting to offer wellness benefits to their employees. Groups of 10 or more get custom pricing, dedicated time slots, and flexible invoicing. Contact us at hello@aquazen.in or call us for a custom quote.</div>
       </div>
       <div class="faq-item">
-        <div class="faq-q" onclick="toggleFaq(this)">Is there parking available? <div class="faq-icon">+</div></div>
+        <div class="faq-q" data-action="faq-toggle">Is there parking available? <div class="faq-icon">+</div></div>
         <div class="faq-a">Yes, we have free dedicated parking for 40+ vehicles within the premises. Motorcycle and bicycle parking is also available. We are also accessible by auto and cab — we're a 5-minute walk from the Koramangala bus stop.</div>
       </div>
     </div>
@@ -918,7 +926,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
       <div class="contact-item"><div class="c-icon">📞</div><div><div class="c-label">Phone</div><div class="c-value">+91 98765 00001</div></div></div>
       <div class="contact-item"><div class="c-icon">✉️</div><div><div class="c-label">Email</div><div class="c-value">hello@aquazen.in</div></div></div>
       <div class="contact-item"><div class="c-icon">🕕</div><div><div class="c-label">Hours</div><div class="c-value">Mon–Sat 6 AM – 9 PM · Sun 7 AM – 7 PM</div></div></div>
-      <div class="map-placeholder" onclick="alert('Opens Google Maps')">
+      <div class="map-placeholder" id="mapPlaceholder">
         <span style="font-size:2rem">🗺️</span>
         <span>Click to open in Google Maps</span>
         <span style="font-size:0.75rem">No. 42, Aqua Lane, Koramangala, Bangalore</span>
@@ -926,11 +934,15 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
     </div>
     <div class="contact-form-wrap">
       <h3 style="font-family:'DM Serif Display',serif;font-size:1.6rem;color:#fff;margin-bottom:1.5rem">Send Us a Message</h3>
-      <div class="form-row">
-        <div class="form-group"><label>Name</label><input type="text" placeholder="Your name"></div>
-        <div class="form-group"><label>Phone</label><input type="tel" placeholder="+91 98765 43210"></div>
+      <div style="position:absolute;left:-9999px;height:0;overflow:hidden" aria-hidden="true">
+        <label for="az_url">Leave blank</label>
+        <input type="text" id="az_url" name="az_url" tabindex="-1" autocomplete="off">
       </div>
-      <div class="form-group"><label>Email</label><input type="email" placeholder="you@example.com"></div>
+      <div class="form-row">
+        <div class="form-group"><label for="cname">Name</label><input type="text" placeholder="Your name" id="cname" required minlength="2" maxlength="80" autocomplete="name"></div>
+        <div class="form-group"><label for="cphone">Phone</label><input type="tel" placeholder="+91 98765 43210" id="cphone" required pattern="[\+]?[0-9\s\-]{10,15}" maxlength="16" autocomplete="tel"></div>
+      </div>
+      <div class="form-group"><label for="cemail">Email</label><input type="email" placeholder="you@example.com" id="cemail" required maxlength="254" autocomplete="email"></div>
       <div class="form-group">
         <label>Topic</label>
         <select>
@@ -943,7 +955,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
         </select>
       </div>
       <div class="form-group"><label>Message</label><textarea rows="4" placeholder="Tell us how we can help..."></textarea></div>
-      <button class="submit-btn" onclick="showConfirm()">Send Message →</button>
+      <button class="submit-btn" id="contactSubmit" type="button">Send Message →</button>
     </div>
   </div>
 </section>
@@ -1004,7 +1016,7 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
       </div>
     </div>
     <div class="footer-bottom">
-      <span>© 2025 AquaZen Pool & Swim Club. All rights reserved.</span>
+      <span>© 2026 AquaZen Pool & Swim Club. All rights reserved.</span>
       <span><a href="#" style="color:rgba(255,255,255,0.35)">Privacy Policy</a> · <a href="#" style="color:rgba(255,255,255,0.35)">Terms of Use</a> · <a href="#" style="color:rgba(255,255,255,0.35)">Refund Policy</a> · <a href="#" style="color:rgba(255,255,255,0.35)">Sitemap</a></span>
     </div>
   </div>
@@ -1016,121 +1028,307 @@ footer{background:#071E35;color:#fff;padding:4rem 2rem 2rem}
     <h5>👋 Hi there! How can we help?</h5>
     <p>Chat with us on WhatsApp or call us directly. We usually reply in minutes!</p>
     <div class="chat-popup-btns">
-      <div class="chat-btn-wa" onclick="alert('Opening WhatsApp...')">💬 Chat on WhatsApp</div>
-      <div class="chat-btn-call" onclick="alert('Calling...')">📞 Call Us Now</div>
+      <div class="chat-btn-wa" id="chatWaBtn">💬 Chat on WhatsApp</div>
+      <div class="chat-btn-call" id="chatCallBtn">📞 Call Us Now</div>
     </div>
   </div>
-  <div class="chat-fab" onclick="toggleChat()" style="position:relative">
+  <div class="chat-fab" id="chatFab" style="position:relative">
     💬
     <div class="chat-notif" id="chatNotif">1</div>
   </div>
 </div>
 
 <!-- MODAL -->
-<div class="modal-overlay" id="confirmModal" onclick="this.classList.remove('active')">
-  <div class="modal" onclick="event.stopPropagation()">
+<div class="modal-overlay" id="confirmModal">
+  <div class="modal">
     <div style="font-size:3rem;margin-bottom:1rem">🎉</div>
     <h3>All Done!</h3>
     <p>Your booking is confirmed. We've sent a WhatsApp confirmation to your number. See you at the pool — remember to bring your swimwear and towel!</p>
-    <button class="modal-close" onclick="document.getElementById('confirmModal').classList.remove('active')">Got It!</button>
+    <button class="modal-close" id="modalCloseBtn">Got It!</button>
   </div>
 </div>
 
 <script>
-// Nav scroll active
-window.addEventListener('scroll',()=>{
-  const sections=document.querySelectorAll('section[id]');
-  const links=document.querySelectorAll('.nav-links a');
-  let cur='';
-  sections.forEach(s=>{if(window.scrollY>=s.offsetTop-120)cur=s.id});
-  links.forEach(a=>{a.classList.remove('active');if(a.getAttribute('href')==='#'+cur)a.classList.add('active')});
-});
+'use strict';
+(function(){
 
-// Hamburger
-function toggleMenu(){
-  const m=document.getElementById('mobileMenu');
-  m.classList.toggle('open');
-}
+  // === SECURITY UTILITIES ===
 
-// Scroll helper
-function scrollTo(id){
-  const el=document.querySelector(id);
-  if(el)el.scrollIntoView({behavior:'smooth'});
-}
+  function sanitize(str){
+    if(typeof str!=='string')return'';
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#x27;');
+  }
 
-// Booking price calculator
-function updatePrice(){
-  const slotEl=document.getElementById('ftime');
-  const typeEl=document.getElementById('ftype');
-  const numEl=document.getElementById('fnum');
-  if(!slotEl)return;
-  const base=parseInt(slotEl.options[slotEl.selectedIndex].value)||250;
-  const extra=parseInt(typeEl.options[typeEl.selectedIndex].value)||0;
-  const num=parseInt(numEl.options[numEl.selectedIndex].value)||1;
-  let total=(base+extra)*num;
-  if(num>=4)total=Math.round(total*0.9);
-  document.getElementById('price-val').textContent='₹'+total.toLocaleString('en-IN');
-}
+  var rateLimiter={
+    _attempts:{},
+    check:function(key,maxAttempts,windowMs){
+      maxAttempts=maxAttempts||5;
+      windowMs=windowMs||60000;
+      var now=Date.now();
+      if(!this._attempts[key])this._attempts[key]=[];
+      this._attempts[key]=this._attempts[key].filter(function(t){return now-t<windowMs});
+      if(this._attempts[key].length>=maxAttempts)return false;
+      this._attempts[key].push(now);
+      return true;
+    }
+  };
 
-// Tab switcher
-function setTab(el){
-  document.querySelectorAll('.ftab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-}
+  function validateName(v){return/^[a-zA-Z\s.\-']{2,80}$/.test((v||'').trim())}
+  function validatePhone(v){return/^\+?[0-9\s\-]{10,15}$/.test((v||'').trim())}
+  function validateEmail(v){return/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test((v||'').trim())}
 
-// Billing toggle
-let annual=false;
-const prices=[[1499,14990],[2499,23990],[3999,38390]];
-function toggleBilling(){
-  annual=!annual;
-  const t=document.getElementById('billingToggle');
-  t.classList.toggle('on',annual);
-  ['p1','p2','p3'].forEach((id,i)=>{
-    const el=document.getElementById(id);
-    el.innerHTML=annual?'₹'+prices[i][1].toLocaleString('en-IN')+'<span class="plan-period">/year</span>':'₹'+prices[i][0].toLocaleString('en-IN')+'<span class="plan-period">/month</span>';
+  function isHoneypotFilled(){
+    var h1=document.getElementById('az_website');
+    var h2=document.getElementById('az_url');
+    return(h1&&h1.value!=='')||(h2&&h2.value!=='');
+  }
+
+  function safeGetById(id){return document.getElementById(id)}
+
+  // === SCROLL HELPER (safe — only scrolls to hardcoded section IDs) ===
+
+  var VALID_SECTIONS=['gallery','booking','subscriptions','coaches','schedule','offers','safety','faq','blog','contact'];
+  function safeScrollTo(selector){
+    if(typeof selector!=='string')return;
+    var id=selector.replace(/^#/,'');
+    if(VALID_SECTIONS.indexOf(id)===-1)return;
+    var el=document.getElementById(id);
+    if(el)el.scrollIntoView({behavior:'smooth'});
+  }
+
+  // === NAV SCROLL ACTIVE ===
+
+  window.addEventListener('scroll',function(){
+    var sections=document.querySelectorAll('section[id]');
+    var links=document.querySelectorAll('.nav-links a');
+    var cur='';
+    sections.forEach(function(s){if(window.scrollY>=s.offsetTop-120)cur=s.id});
+    links.forEach(function(a){
+      a.classList.remove('active');
+      if(a.getAttribute('href')==='#'+cur)a.classList.add('active');
+    });
   });
-}
 
-// FAQ
-function toggleFaq(el){
-  const item=el.parentElement;
-  const isOpen=item.classList.contains('open');
-  document.querySelectorAll('.faq-item.open').forEach(f=>f.classList.remove('open'));
-  if(!isOpen)item.classList.add('open');
-}
+  // === HAMBURGER MENU ===
 
-// Modal
-function showConfirm(){
-  document.getElementById('confirmModal').classList.add('active');
-}
+  var ham=safeGetById('ham');
+  if(ham)ham.addEventListener('click',function(){
+    var m=safeGetById('mobileMenu');
+    if(m)m.classList.toggle('open');
+  });
 
-// Chat bubble
-let chatOpen=false;
-function toggleChat(){
-  chatOpen=!chatOpen;
-  document.getElementById('chatPopup').classList.toggle('show',chatOpen);
-  document.getElementById('chatNotif').style.display=chatOpen?'none':'flex';
-}
+  document.querySelectorAll('.mobile-nav-link').forEach(function(link){
+    link.addEventListener('click',function(){
+      var m=safeGetById('mobileMenu');
+      if(m)m.classList.remove('open');
+    });
+  });
 
-// Countdown timer
-function updateCountdown(){
-  const end=new Date('2025-06-30T23:59:59');
-  const now=new Date();
-  const diff=end-now;
-  if(diff<=0){document.getElementById('cdown').textContent='Expired';return}
-  const d=Math.floor(diff/86400000);
-  const h=Math.floor((diff%86400000)/3600000);
-  const m=Math.floor((diff%3600000)/60000);
-  const s=Math.floor((diff%60000)/1000);
-  document.getElementById('cdown').textContent=d+'d '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
-}
-setInterval(updateCountdown,1000);
-updateCountdown();
+  // === SCROLL BUTTONS (data-scroll) ===
 
-// Set today as min date for booking
-const dateInput=document.getElementById('fdate');
-if(dateInput){const today=new Date().toISOString().split('T')[0];dateInput.setAttribute('min',today);}
-updatePrice();
+  document.querySelectorAll('[data-scroll]').forEach(function(el){
+    el.addEventListener('click',function(){
+      safeScrollTo(el.getAttribute('data-scroll'));
+    });
+  });
+
+  // === FORM TABS ===
+
+  document.querySelectorAll('.ftab[data-tab]').forEach(function(tab){
+    tab.addEventListener('click',function(){
+      document.querySelectorAll('.ftab').forEach(function(t){t.classList.remove('active')});
+      tab.classList.add('active');
+    });
+  });
+
+  // === BOOKING PRICE CALCULATOR (safe — only reads from <select> values) ===
+
+  function updatePrice(){
+    var slotEl=safeGetById('ftime');
+    var typeEl=safeGetById('ftype');
+    var numEl=safeGetById('fnum');
+    if(!slotEl)return;
+    var base=parseInt(slotEl.options[slotEl.selectedIndex].value,10)||250;
+    var extra=parseInt(typeEl.options[typeEl.selectedIndex].value,10)||0;
+    var num=parseInt(numEl.options[numEl.selectedIndex].value,10)||1;
+    if(base<0||base>10000)base=250;
+    if(extra<0||extra>10000)extra=0;
+    if(num<1||num>20)num=1;
+    var total=(base+extra)*num;
+    if(num>=4)total=Math.round(total*0.9);
+    var priceEl=safeGetById('price-val');
+    if(priceEl)priceEl.textContent='₹'+total.toLocaleString('en-IN');
+  }
+
+  ['ftime','ftype','fnum','fdate'].forEach(function(id){
+    var el=safeGetById(id);
+    if(el)el.addEventListener('change',updatePrice);
+  });
+
+  // === BILLING TOGGLE (safe — uses textContent + createElement, NOT innerHTML) ===
+
+  var annual=false;
+  var planPrices=[[1499,14990],[2499,23990],[3999,38390]];
+  var billingToggle=safeGetById('billingToggle');
+  if(billingToggle)billingToggle.addEventListener('click',function(){
+    annual=!annual;
+    billingToggle.classList.toggle('on',annual);
+    ['p1','p2','p3'].forEach(function(id,i){
+      var el=safeGetById(id);
+      if(!el)return;
+      while(el.firstChild)el.removeChild(el.firstChild);
+      var price=annual?planPrices[i][1]:planPrices[i][0];
+      var period=annual?'/year':'/month';
+      el.appendChild(document.createTextNode('₹'+price.toLocaleString('en-IN')));
+      var span=document.createElement('span');
+      span.className='plan-period';
+      span.textContent=period;
+      el.appendChild(span);
+    });
+  });
+
+  // === FAQ TOGGLE ===
+
+  document.querySelectorAll('[data-action="faq-toggle"]').forEach(function(q){
+    q.addEventListener('click',function(){
+      var item=q.parentElement;
+      var isOpen=item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(f){f.classList.remove('open')});
+      if(!isOpen)item.classList.add('open');
+    });
+  });
+
+  // === MODAL ===
+
+  function showConfirm(){
+    var modal=safeGetById('confirmModal');
+    if(modal)modal.classList.add('active');
+  }
+  function hideConfirm(){
+    var modal=safeGetById('confirmModal');
+    if(modal)modal.classList.remove('active');
+  }
+
+  var modalOverlay=safeGetById('confirmModal');
+  if(modalOverlay)modalOverlay.addEventListener('click',function(e){
+    if(e.target===modalOverlay)hideConfirm();
+  });
+  var modalModal=modalOverlay?modalOverlay.querySelector('.modal'):null;
+  if(modalModal)modalModal.addEventListener('click',function(e){e.stopPropagation()});
+
+  var modalCloseBtn=safeGetById('modalCloseBtn');
+  if(modalCloseBtn)modalCloseBtn.addEventListener('click',hideConfirm);
+
+  // === BOOKING SUBMIT (with validation, rate limiting, honeypot) ===
+
+  var bookingSubmit=safeGetById('bookingSubmit');
+  if(bookingSubmit)bookingSubmit.addEventListener('click',function(){
+    if(isHoneypotFilled())return;
+    if(!rateLimiter.check('booking',3,60000)){
+      window.alert('Too many attempts. Please wait a minute.');
+      return;
+    }
+    var name=(safeGetById('fname')||{}).value||'';
+    var phone=(safeGetById('fphone')||{}).value||'';
+    if(!validateName(name)){window.alert('Please enter a valid name.');return}
+    if(!validatePhone(phone)){window.alert('Please enter a valid phone number.');return}
+    var dateEl=safeGetById('fdate');
+    if(!dateEl||!dateEl.value){window.alert('Please select a date.');return}
+    showConfirm();
+  });
+
+  // === CONTACT SUBMIT (with validation, rate limiting, honeypot) ===
+
+  var contactSubmit=safeGetById('contactSubmit');
+  if(contactSubmit)contactSubmit.addEventListener('click',function(){
+    if(isHoneypotFilled())return;
+    if(!rateLimiter.check('contact',3,60000)){
+      window.alert('Too many attempts. Please wait a minute.');
+      return;
+    }
+    var name=(safeGetById('cname')||{}).value||'';
+    var phone=(safeGetById('cphone')||{}).value||'';
+    var email=(safeGetById('cemail')||{}).value||'';
+    if(!validateName(name)){window.alert('Please enter a valid name.');return}
+    if(!validatePhone(phone)){window.alert('Please enter a valid phone number.');return}
+    if(!validateEmail(email)){window.alert('Please enter a valid email.');return}
+    showConfirm();
+  });
+
+  // === SUBSCRIBE PLAN BUTTONS ===
+
+  document.querySelectorAll('[data-action="subscribe"]').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      if(!rateLimiter.check('subscribe',5,60000))return;
+      showConfirm();
+    });
+  });
+
+  // === CHAT BUBBLE ===
+
+  var chatOpen=false;
+  var chatFab=safeGetById('chatFab');
+  if(chatFab)chatFab.addEventListener('click',function(){
+    chatOpen=!chatOpen;
+    var popup=safeGetById('chatPopup');
+    var notif=safeGetById('chatNotif');
+    if(popup)popup.classList.toggle('show',chatOpen);
+    if(notif)notif.style.display=chatOpen?'none':'flex';
+  });
+
+  var chatWaBtn=safeGetById('chatWaBtn');
+  if(chatWaBtn)chatWaBtn.addEventListener('click',function(){window.alert('Opening WhatsApp...')});
+  var chatCallBtn=safeGetById('chatCallBtn');
+  if(chatCallBtn)chatCallBtn.addEventListener('click',function(){window.alert('Calling...')});
+
+  // === WHATSAPP BOOKING BUTTON ===
+
+  var whatsappBtn=safeGetById('whatsappBtn');
+  if(whatsappBtn)whatsappBtn.addEventListener('click',function(){window.alert('Opening WhatsApp...')});
+
+  // === MAP, REVIEW, SHARE ===
+
+  var mapEl=safeGetById('mapPlaceholder');
+  if(mapEl)mapEl.addEventListener('click',function(){window.alert('Opens Google Maps')});
+  var reviewBtn=safeGetById('reviewBtn');
+  if(reviewBtn)reviewBtn.addEventListener('click',function(){window.alert('Opening Google Reviews...')});
+  var shareBtn=safeGetById('shareBtn');
+  if(shareBtn)shareBtn.addEventListener('click',function(){window.alert('Share link copied!')});
+
+  // === COUNTDOWN TIMER (safe — only writes textContent) ===
+
+  function updateCountdown(){
+    var end=new Date('2026-06-30T23:59:59');
+    var now=new Date();
+    var diff=end-now;
+    var el=safeGetById('cdown');
+    if(!el)return;
+    if(diff<=0){el.textContent='Expired';return}
+    var d=Math.floor(diff/86400000);
+    var h=Math.floor((diff%86400000)/3600000);
+    var m=Math.floor((diff%3600000)/60000);
+    var s=Math.floor((diff%60000)/1000);
+    el.textContent=d+'d '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(s).padStart(2,'0');
+  }
+  setInterval(updateCountdown,1000);
+  updateCountdown();
+
+  // === DATE MIN ===
+
+  var dateInput=safeGetById('fdate');
+  if(dateInput){
+    var today=new Date().toISOString().split('T')[0];
+    dateInput.setAttribute('min',today);
+  }
+  updatePrice();
+
+  // === DISABLE DRAG ON SENSITIVE ELEMENTS ===
+
+  document.querySelectorAll('img,a').forEach(function(el){
+    el.setAttribute('draggable','false');
+  });
+
+})();
 </script>
 </body>
 </html>
